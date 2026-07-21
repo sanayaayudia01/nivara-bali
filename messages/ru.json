@@ -1,0 +1,866 @@
+{
+  "metadata": {
+    "title": "Nivara Bali | Частные люкс-путешествия и консьерж-сервис на Бали",
+    "description": "Откройте Бали через тщательно продуманные частные поездки, локальные впечатления и персональный консьерж-сервис от Nivara Bali.",
+    "ogImageAlt": "Золотой рассвет над рисовыми террасами Бали в обрамлении пальм, вдали виднеется гора Агунг."
+  },
+  "nav": {
+    "home": "Главная",
+    "about": "О нас",
+    "privateDriver": "Личный водитель",
+    "tours": "Туры",
+    "travelGuides": "Путеводители",
+    "contact": "Контакты",
+    "primaryLabel": "Основная навигация"
+  },
+  "footer": {
+    "tagline": "Личный консьерж для Бали — каждая рекомендация даётся так, будто мы планируем поездку для близкого человека.",
+    "copyright": "© 2026 Nivara Bali. Организовано через доверенных местных партнёров."
+  },
+  "common": {
+    "whatsappCta": "Написать нам в WhatsApp",
+    "languageLabel": "Язык",
+    "defaultWhatsappMessage": "Здравствуйте, Nivara, хочу узнать больше.",
+    "bookNow": "Book Now",
+    "menuLabel": "Menu",
+    "closeLabel": "Close",
+    "learnMore": "Learn more"
+  },
+  "cookieConsent": {
+    "label": "Согласие на использование файлов cookie",
+    "message": "Мы используем несколько файлов cookie, чтобы понимать, что действительно помогает планировать поездку — ничего не продаём и не передаём третьим лицам.",
+    "accept": "Принять",
+    "decline": "Отклонить"
+  },
+  "hero": {
+    "headline": "Мы планируем Бали так, как планировали бы для близкого человека.",
+    "subheadline": "более личный способ почувствовать Бали.",
+    "ctaLabel": "Начать путешествие",
+    "whatsappMessage": "Здравствуйте, Nivara, хочу начать планировать поездку на Бали.",
+    "scrollHint": "Прокрутите, чтобы увидеть больше"
+  },
+  "destinations": {
+    "nusaPenida": {
+      "name": "Нуса-Пенида",
+      "tagline": "Скалы, бухты и переправа, которая того стоит."
+    },
+    "ubud": {
+      "name": "Убуд",
+      "tagline": "Рисовые террасы, храмы и тихий центр острова."
+    },
+    "uluwatu": {
+      "name": "Улувату",
+      "tagline": "Храм на утёсе и лучший закат на острове."
+    },
+    "jimbaran": {
+      "name": "Джимбаран",
+      "tagline": "Свежий улов, босые ноги, ужин прямо на песке."
+    },
+    "nusaLembongan": {
+      "name": "Нуса-Лембонган",
+      "tagline": "Тише, меньше и ближе, чем кажется."
+    },
+    "giliIslands": {
+      "name": "Острова Гили",
+      "tagline": "Ни машин, ни шума — только три маленьких острова и прозрачная вода."
+    }
+  },
+  "home": {
+    "overviewEyebrow": "Как это работает",
+    "overviewHeadline": "Консьерж, а не каталог.",
+    "overviewParagraph": "Мы не проводим туры сами. Мы знаем тех, кто делает это лучше всего, и подбираем для вашей поездки нужного партнёра — тихо, лично, через один разговор в WhatsApp.",
+    "highlightsHeading": "Куда мы можем вас отвезти",
+    "highlightsCta": "Смотреть все впечатления"
+  },
+  "about": {
+    "eyebrow": "О Nivara",
+    "headline": "Мы рекомендуем каждое впечатление так, будто планируем поездку для человека, которого любим.",
+    "intro": "Nivara Bali началась с простого разочарования: на острове много хороших операторов и ещё больше посредственных, и почти нет способа отличить одних от других по результатам поиска. Поэтому мы сами провели отбор — тихо, на протяжении многих лет — и создали один надёжный путь.",
+    "promiseHeading": "Обещание за каждой рекомендацией",
+    "promiseQuote": "Мы рекомендуем каждое впечатление так, будто планируем поездку для человека, которого любим.",
+    "howItWorksHeading": "Как это происходит",
+    "steps": [
+      {
+        "title": "Расскажите, чего вы хотите",
+        "description": "Сообщение в WhatsApp — каким вы хотите видеть свою поездку, а не анкета для заполнения."
+      },
+      {
+        "title": "Мы рекомендуем честно",
+        "description": "Если что-то вам не подходит, мы так и скажем. Нам важнее, чтобы вы доверяли следующей рекомендации, чем чтобы вы забронировали всё сразу."
+      },
+      {
+        "title": "Мы организуем всё с надёжным партнёром",
+        "description": "Вам не нужно самим проверять партнёра — мы уже сделали это, и мы по-прежнему отвечаем за то, как пройдёт ваш день."
+      }
+    ],
+    "closing": "Если это похоже на то, как вы хотели бы спланировать свою поездку, мы будем рады услышать от вас.",
+    "whatsappMessage": "Здравствуйте, Nivara, хочу узнать больше о том, как вы работаете.",
+    "dropdownSummary": "At Nivara Bali, we believe every journey should feel personal, effortless, and unforgettable. We carefully curate authentic experiences, trusted local partners, and meaningful moments, allowing you to discover the true beauty of Bali with comfort and confidence. More than planning trips, we're here to create memories you'll carry long after your journey ends."
+  },
+  "privateDriver": {
+    "eyebrow": "Личный водитель",
+    "headline": "Один водитель на всю поездку — и больше не нужно об этом думать.",
+    "intro": "Личный водитель на Бали — это не роскошь, а разница между поездкой, которая идёт гладко, и поездкой, потраченной на переговоры о транспорте. Наших водителей выбирают так же, как и всё остальное: тихо, тщательно и только после того, как мы доверили бы им собственную семью.",
+    "pillars": [
+      {
+        "title": "Безопасность без исключений",
+        "description": "Проверенные водители и исправные автомобили, а маршруты планируются вокруг вашего дня, а не наоборот."
+      },
+      {
+        "title": "Учитываем семьи с детьми",
+        "description": "Детские кресла, остановки для отдыха и темп, учитывающий детей — всё организовано заранее, а не на ходу."
+      },
+      {
+        "title": "По-настоящему деликатны",
+        "description": "Водитель, который чувствует момент — рядом, когда нужен, и незаметен, когда нет."
+      },
+      {
+        "title": "Местные, а не по сценарию",
+        "description": "Настоящее знание острова, а не заученный маршрут — рекомендации, которые можно получить только от того, кто действительно здесь живёт."
+      }
+    ],
+    "practicalNote": "Доступен на день или на весь срок вашего пребывания.",
+    "whatsappMessage": "Здравствуйте, Nivara, хочу заказать личного водителя.",
+    "chartersHeading": "Choose how you'd like to travel",
+    "charters": {
+      "8-hours-charter": {
+        "title": "8 Hours Charter",
+        "description": "A private driver and vehicle for up to eight hours — ideal for a half-day of sightseeing, shopping, or moving between a few stops without watching the clock.",
+        "whatsappMessage": "Hello Nivara Bali! I'm interested in the 8 Hours Private Driver service. Could you please provide more information?"
+      },
+      "full-day-charter": {
+        "title": "Full Day Charter",
+        "description": "Your driver and vehicle for the entire day, built around your own itinerary — the right choice for a full day of exploring without a fixed schedule.",
+        "whatsappMessage": "Hello Nivara Bali! I'm interested in the Full Day Private Driver service. Could you please provide more information?"
+      },
+      "custom-multi-day-charter": {
+        "title": "Custom Multi-Day Charter",
+        "description": "A dedicated driver for several days or your entire stay — one point of contact for the whole trip, arranged around exactly the days and places you need.",
+        "whatsappMessage": "Hello Nivara Bali! I'd like to arrange a custom multi-day private driver itinerary. Could you please assist me?"
+      }
+    },
+    "pillarsHeading": "Why our drivers"
+  },
+  "contact": {
+    "eyebrow": "Контакты",
+    "headline": "Чтобы начать, достаточно одного разговора.",
+    "intro": "Никаких анкет и call-центров. Напишите нам напрямую в WhatsApp, и живой человек, знающий Бали, поможет спланировать вашу поездку дальше.",
+    "reassurance": "Обычно мы отвечаем в течение нескольких часов.",
+    "whatsappMessage": "Здравствуйте, Nivara, хочу с вами связаться.",
+    "whatsappLabel": "WhatsApp",
+    "whatsappNumber": "+62 878 6168 1567",
+    "instagramLabel": "Instagram",
+    "instagramHandle": "@nivarabali"
+  },
+  "toursIndex": {
+    "eyebrow": "Туры",
+    "headline": "Шесть мест, которые мы знаем изнутри.",
+    "subheadline": "Каждое организовано лично, в вашем темпе — никогда не как готовый пакет.",
+    "whatsappMessage": "Здравствуйте, Nivara, нужна помощь с выбором среди ваших впечатлений."
+  },
+  "experiences": {
+    "nusa-penida": {
+      "category": "Однодневная поездка",
+      "title": "Нуса-Пенида",
+      "hook": "Скалы, бухты и переправа, которая того стоит.",
+      "description": "Нуса-Пенида стоит усилий, чтобы туда добраться. Broken Beach, скала Келингкинг, Angel's Billabong — мы выбираем время переправы и всего дня исходя из света и приливов, а не по жёсткому расписанию, чтобы вы увидели остров в лучшем виде, а не в час пик.",
+      "highlights": [
+        "Частная переправа на лодке, рассчитанная так, чтобы избежать толп",
+        "Знаковые смотровые площадки острова — без спешки",
+        "Темп, подстроенный под вашу группу, а не под расписание автобуса"
+      ],
+      "practicalNote": "Лучше всего как полноценная однодневная поездка с ранним стартом — мы подробно обсудим время при разговоре.",
+      "whatsappMessage": "Здравствуйте, Nivara, меня интересует впечатление «Нуса-Пенида»."
+    },
+    "ubud": {
+      "category": "Погружение в культуру",
+      "title": "Убуд",
+      "hook": "Рисовые террасы, храмы и тихий центр острова.",
+      "description": "Убуд — это место, где Бали замедляется. Террасы Тегаллаланг, мастерская местного ремесленника, храм в тот час, когда там действительно тихо — мы выстраиваем день вокруг того, что искренне интересно вам, а не списка обязательных остановок.",
+      "highlights": [
+        "Рисовые террасы и храмы в нужный час, а не в самый людный",
+        "Время с местными ремесленниками и мастерами, организованное лично",
+        "Темп, оставляющий место просто посидеть и понаблюдать"
+      ],
+      "practicalNote": "Хорошо подходит как полный день или в сочетании с ночёвкой в самом Убуде.",
+      "whatsappMessage": "Здравствуйте, Nivara, меня интересует впечатление «Убуд»."
+    },
+    "uluwatu-jimbaran": {
+      "category": "Побережье и закат",
+      "title": "Улувату и Джимбаран",
+      "hook": "Храм на утёсе и лучший закат на острове.",
+      "description": "Мы совмещаем морской храм Улувату с ужином на закате в Джимбаране — босые ноги в песке, свежий улов, последний свет дня над водой. Это один из немногих вечеров на Бали, который действительно соответствует фотографиям.",
+      "highlights": [
+        "Храм на утёсе в Улувату, приуроченный к вечернему представлению кечак",
+        "Тихий столик прямо на песке в Джимбаране",
+        "Свежие морепродукты простого гриля, заказанные заранее"
+      ],
+      "practicalNote": "Лучше всего начинать во второй половине дня и продолжать до вечера.",
+      "whatsappMessage": "Здравствуйте, Nivara, меня интересует впечатление «Улувату и Джимбаран»."
+    },
+    "nusa-lembongan": {
+      "category": "Островной отдых",
+      "title": "Нуса-Лембонган",
+      "hook": "Тише, меньше и ближе, чем кажется.",
+      "description": "Лембонган — это остров, о котором люди жалеют, что не узнали раньше: мангровые заросли, тихий участок побережья, более медленный ритм, чем на материке, и достаточно короткая переправа, чтобы сделать день лёгким и неспешным.",
+      "highlights": [
+        "Короткая, комфортная переправа из Санура",
+        "Мангровые каналы и более тихое побережье",
+        "Спокойный темп с запасом времени, чтобы просто побыть там"
+      ],
+      "practicalNote": "Полноценная однодневная поездка или спокойная ночёвка, если вы хотите остаться дольше.",
+      "whatsappMessage": "Здравствуйте, Nivara, меня интересует впечатление «Нуса-Лембонган»."
+    },
+    "gili-islands": {
+      "category": "Островной отдых",
+      "title": "Острова Гили",
+      "hook": "Ни машин, ни шума — только три маленьких острова и прозрачная вода.",
+      "description": "На островах Гили официально запрещён автотранспорт — в этом и есть их главное очарование. Мы организуем переправу, время и выбираем нужный остров под ваш запрос — тихий или чуть более оживлённый, — чтобы день соответствовал именно вашей поездке.",
+      "highlights": [
+        "Комфортная переправа на скоростном катере, с учётом состояния моря",
+        "Правильный остров, подобранный под ваш темп, а не по умолчанию",
+        "Прозрачная вода без ощущения спешки"
+      ],
+      "practicalNote": "Лучше всего как полный день или с ночёвкой, если хотите провести больше времени на воде.",
+      "whatsappMessage": "Здравствуйте, Nivara, меня интересует впечатление «Острова Гили»."
+    },
+    "custom-itinerary": {
+      "category": "Индивидуально",
+      "title": "Индивидуальный маршрут",
+      "hook": "Расскажите, чего вы хотите. Мы построим дни вокруг этого.",
+      "description": "Не каждая поездка укладывается в готовый список остановок. Если вы уже примерно знаете, чего хотите — более спокойную неделю, торжество, маршрут, который выберет только ваша семья, — именно здесь мы строим его вместе с вами, в одном честном разговоре за другим.",
+      "highlights": [
+        "Личный водитель на столько дней, сколько нужно",
+        "Маршрут, выстроенный вокруг вашего темпа, а не нашего",
+        "Один контакт на всю поездку"
+      ],
+      "practicalNote": "Правильная отправная точка — просто рассказать нам, что у вас на уме.",
+      "whatsappMessage": "Здравствуйте, Nivara, хочу обсудить индивидуальный маршрут."
+    }
+  },
+  "categories": {
+    "adventure": "Adventure",
+    "nature": "Nature",
+    "sunriseTrek": "Sunrise Trek",
+    "wildlife": "Wildlife",
+    "culture": "Culture",
+    "wellness": "Wellness",
+    "coffeeLocalFlavours": "Coffee & Local Flavours",
+    "oceanAdventures": "Ocean Adventures",
+    "islandTours": "Island Tours",
+    "ocean": "Ocean",
+    "explore": "Explore",
+    "waterActivities": "Water Activities",
+    "islandExperiences": "Island Experiences",
+    "sunsetExperiences": "Sunset Experiences",
+    "uniqueExperiences": "Unique Experiences",
+    "beaches": "Beaches",
+    "dining": "Dining",
+    "landmarks": "Landmarks"
+  },
+  "activities": {
+    "ubud": {
+      "atv-ride": {
+        "title": "ATV Ride",
+        "hook": "Mud, rice fields, and a little bit of speed.",
+        "description": "A guided ride through rice paddies, plantation trails, and a village or two — arranged with a driver who knows exactly which routes are worth the mud on your boots.",
+        "highlights": [
+          "A route chosen for scenery, not just thrills",
+          "Full safety briefing and gear included"
+        ],
+        "practicalNote": "Half-day; mornings are cooler and less dusty.",
+        "whatsappMessage": "Hi Nivara, I'm interested in the ATV Ride experience in Ubud."
+      },
+      "white-water-rafting": {
+        "title": "White Water Rafting",
+        "hook": "The Ayung River, at a pace that still feels like a holiday.",
+        "description": "A rafting run down jungle gorges and past hidden waterfalls, with a guide who reads the river properly — exciting without ever feeling reckless.",
+        "highlights": [
+          "Routes matched to your group's comfort with rapids",
+          "Dry bags and full safety gear provided"
+        ],
+        "practicalNote": "Around three hours, including transfer and a change of clothes after.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange White Water Rafting in Ubud."
+      },
+      "tegalalang-rice-terrace": {
+        "title": "Tegalalang Rice Terrace",
+        "hook": "The rice terraces everyone photographs, timed before the crowds arrive.",
+        "description": "We time your visit for the early light, when the terraces are quiet and the green is at its deepest — a short walk, a slower morning, and none of the midday rush.",
+        "highlights": [
+          "Arranged for the early morning light",
+          "A local guide who knows the quieter viewpoints"
+        ],
+        "practicalNote": "Best combined with a nearby stop; an hour is usually enough.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Tegalalang Rice Terrace in Ubud."
+      },
+      "tegenungan-waterfall": {
+        "title": "Tegenungan Waterfall",
+        "hook": "Ubud's most dramatic waterfall, a short drive from the centre.",
+        "description": "A wide, powerful waterfall set into a jungle amphitheatre — an easy stop to add to any Ubud day, with time to simply sit by the water if you'd rather not swim.",
+        "highlights": [
+          "A short, well-maintained path down to the falls",
+          "Time built in to swim, or just watch"
+        ],
+        "practicalNote": "Around an hour; easily paired with other Ubud stops.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Tegenungan Waterfall in Ubud."
+      },
+      "tibumana-waterfall": {
+        "title": "Tibumana Waterfall",
+        "hook": "Quieter, smaller, and easy to have almost to yourselves.",
+        "description": "Less visited than Tegenungan and all the better for it — a short jungle walk to a single clean waterfall, usually with only a handful of other people around.",
+        "highlights": [
+          "A quieter alternative to the well-known falls",
+          "A short, easy walk through the forest"
+        ],
+        "practicalNote": "Best in the morning, before the day's heat sets in.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Tibumana Waterfall in Ubud."
+      },
+      "mount-batur-sunrise-hiking": {
+        "title": "Mount Batur Sunrise Hiking",
+        "hook": "A pre-dawn climb, and a sunrise over the crater lake.",
+        "description": "An early start and a steady two-hour climb, rewarded with sunrise over Lake Batur and the volcano's own shadow stretching out across the island — genuinely worth the early alarm.",
+        "highlights": [
+          "A local guide and headlamp for the pre-dawn climb",
+          "A simple breakfast cooked over the volcano's steam vents"
+        ],
+        "practicalNote": "Pickup around 2am; moderate fitness recommended.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange the Mount Batur Sunrise Hike."
+      },
+      "sacred-monkey-forest": {
+        "title": "Sacred Monkey Forest",
+        "hook": "A quiet forest temple, and the long-tailed macaques who live there.",
+        "description": "A shaded sanctuary of moss-covered temples and old banyan trees, home to several hundred long-tailed macaques — best visited with someone who knows how to share the path with them comfortably.",
+        "highlights": [
+          "A guide who keeps the visit relaxed, not chaotic",
+          "Three temple complexes within the forest itself"
+        ],
+        "practicalNote": "An hour is usually enough; leave loose items in the car.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit the Sacred Monkey Forest in Ubud."
+      },
+      "ethical-elephant-experience": {
+        "title": "Ethical Elephant Experience",
+        "hook": "Time with rescued elephants, on their terms, not a show's.",
+        "description": "We only arrange visits with sanctuaries that prioritise the elephants' welfare over performance — no rides, no tricks, just the chance to observe and help care for animals given a better life.",
+        "highlights": [
+          "No riding, no performances — welfare-first, always",
+          "Time to feed, bathe, and simply be near them"
+        ],
+        "practicalNote": "Half-day; we're selective about which sanctuary we recommend.",
+        "whatsappMessage": "Hi Nivara, I'd like to know more about the Ethical Elephant Experience."
+      },
+      "tirta-empul-temple": {
+        "title": "Tirta Empul Temple",
+        "hook": "The holy spring temple, and its ritual purification baths.",
+        "description": "A working Balinese temple built around sacred springs, where locals still come to bathe in the purification pools — a moving thing to witness, and to take part in, if you'd like to.",
+        "highlights": [
+          "Sarongs provided, with guidance on temple etiquette",
+          "The option to join the purification ritual yourself"
+        ],
+        "practicalNote": "Modest dress required; sarongs available on site.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Tirta Empul Temple."
+      },
+      "ubud-palace": {
+        "title": "Ubud Palace",
+        "hook": "The royal family's old court, still standing in the town centre.",
+        "description": "A compact 19th-century palace of carved stone gates and quiet courtyards, right in the middle of Ubud — an easy, unhurried way to spend half an hour between other plans.",
+        "highlights": [
+          "Free to enter, right in the centre of town",
+          "Traditional dance performances some evenings"
+        ],
+        "practicalNote": "Best paired with a walk through Ubud's town centre.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Ubud Palace."
+      },
+      "luxury-spa": {
+        "title": "Luxury Spa",
+        "hook": "A proper afternoon of stillness, arranged around your trip's pace.",
+        "description": "We book only spas we'd send our own family to — traditional Balinese massage, flower baths, and treatments that take their time, in settings as considered as the treatments themselves.",
+        "highlights": [
+          "Traditional Balinese techniques, not generic hotel-spa treatments",
+          "Private rooms, arranged around your schedule"
+        ],
+        "practicalNote": "Half-day; we'll match the setting to what you're after.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Luxury Spa experience in Ubud."
+      },
+      "yoga-experience": {
+        "title": "Yoga Experience",
+        "hook": "A session set among rice fields, not a hotel gym.",
+        "description": "A guided yoga session in one of Ubud's open-air studios overlooking the terraces — suited to any level, and a genuinely calming way to start or close a day in Bali.",
+        "highlights": [
+          "Suitable for beginners through to experienced practitioners",
+          "Open-air studios set over the rice fields"
+        ],
+        "practicalNote": "Morning sessions are usually the most peaceful.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Yoga Experience in Ubud."
+      },
+      "coffee-plantation": {
+        "title": "Coffee Plantation",
+        "hook": "Where Bali's coffee actually comes from, before it's ever brewed.",
+        "description": "A walk through a working plantation to see how Balinese coffee and cacao are grown and processed, followed by a proper tasting flight of the estate's own blends.",
+        "highlights": [
+          "A working plantation, not a roadside tourist stop",
+          "A guided tasting flight included"
+        ],
+        "practicalNote": "An hour or so; easy to combine with nearby stops.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit a Coffee Plantation in Ubud."
+      },
+      "luwak-coffee-tasting": {
+        "title": "Luwak Coffee Tasting",
+        "hook": "The famous civet coffee, tasted somewhere we trust.",
+        "description": "We only recommend plantations that keep their civets genuinely free-ranging, not caged for production — an important distinction, and one we check ourselves before ever sending a guest.",
+        "highlights": [
+          "Visited only where the civets are ethically kept",
+          "A full tasting flight alongside the story behind it"
+        ],
+        "practicalNote": "Best paired with the Coffee Plantation visit.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Luwak Coffee Tasting in Ubud."
+      }
+    },
+    "nusa-penida": {
+      "kelingking-beach": {
+        "title": "Kelingking Beach",
+        "hook": "The T-rex-shaped cliff on every Bali postcard.",
+        "description": "Nusa Penida's most photographed viewpoint, and for good reason — a dramatic cliff framing a hidden beach below, timed for the light and away from the busiest midday crowds.",
+        "highlights": [
+          "Timed for the best light, not the busiest hours",
+          "The steep descent, for those who'd like to reach the beach itself"
+        ],
+        "practicalNote": "Sturdy shoes recommended if you're walking down.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Kelingking Beach."
+      },
+      "diamond-beach": {
+        "title": "Diamond Beach",
+        "hook": "White sand, turquoise water, and a dramatic stairway down.",
+        "description": "A newer viewpoint on the island, with a steep staircase leading to a genuinely stunning stretch of sand — quieter than Kelingking, with just as much drama.",
+        "highlights": [
+          "A dramatic clifftop viewpoint, with an option to descend",
+          "Usually far quieter than Nusa Penida's better-known spots"
+        ],
+        "practicalNote": "The staircase is steep; good footwear helps.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Diamond Beach."
+      },
+      "atuh-beach": {
+        "title": "Atuh Beach",
+        "hook": "Limestone cliffs, calm water, and far fewer visitors.",
+        "description": "One of the island's quieter beaches, framed by dramatic rock formations rising straight out of the sea — a good place to actually swim, not just photograph the view.",
+        "highlights": [
+          "Genuinely swimmable, unlike some of the island's viewpoints",
+          "A relaxed pace, away from the busiest stops"
+        ],
+        "practicalNote": "Best paired with Diamond Beach, a short drive away.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Atuh Beach."
+      },
+      "broken-beach": {
+        "title": "Broken Beach",
+        "hook": "A collapsed sea cave, now a natural stone archway over the water.",
+        "description": "A near-perfect ring of cliffs with a collapsed archway opening onto the ocean — one of the island's most striking natural formations, and an easy stop on any Penida day.",
+        "highlights": [
+          "One of the island's most distinctive natural formations",
+          "A short, easy walk from the car park"
+        ],
+        "practicalNote": "Usually paired with Angel's Billabong nearby.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Broken Beach."
+      },
+      "angels-billabong": {
+        "title": "Angel's Billabong",
+        "hook": "A natural infinity pool, carved straight into the cliffs.",
+        "description": "A tidal rock pool that fills with impossibly clear water at the right tide — we time your visit so it's actually safe and swimmable, not just a viewpoint from above.",
+        "highlights": [
+          "Timed around the tides for a safe, swimmable visit",
+          "Right next to Broken Beach, an easy pairing"
+        ],
+        "practicalNote": "Swimmability depends on tide — we check before you go.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Angel's Billabong."
+      },
+      "manta-ray-snorkeling": {
+        "title": "Manta Ray Snorkeling",
+        "hook": "Snorkeling alongside manta rays, in water they actually favour.",
+        "description": "A boat out to Manta Point, where these enormous, gentle rays gather to feed — one of the most reliable manta encounters anywhere in Indonesia, and unforgettable in the water.",
+        "highlights": [
+          "One of Indonesia's most reliable manta ray sites",
+          "Full snorkel gear provided, all levels welcome"
+        ],
+        "practicalNote": "Morning departures give the calmest water and best visibility.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Manta Ray Snorkeling."
+      },
+      "crystal-bay-snorkeling": {
+        "title": "Crystal Bay Snorkeling",
+        "hook": "The clearest, calmest water on the island.",
+        "description": "A sheltered bay with some of Nusa Penida's best visibility — reef fish, soft coral, and on the right day, the chance of a passing mola mola (sunfish).",
+        "highlights": [
+          "The island's calmest, clearest snorkeling water",
+          "A genuine chance of sighting mola mola in season"
+        ],
+        "practicalNote": "Best from July to October for mola mola sightings.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Crystal Bay Snorkeling."
+      },
+      "scuba-diving": {
+        "title": "Scuba Diving",
+        "hook": "World-class diving, from mantas to mola mola.",
+        "description": "Nusa Penida is one of the best dive destinations in Indonesia — we match you with trusted local dive operators suited to your certification level, from first dives to advanced drift dives.",
+        "highlights": [
+          "Matched to your certification level and experience",
+          "Sites known for mantas, mola mola, and healthy reef"
+        ],
+        "practicalNote": "Certification required for most sites; PADI courses can be arranged.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving around Nusa Penida."
+      },
+      "west-penida-tour": {
+        "title": "West Penida Tour",
+        "hook": "Kelingking, Broken Beach, and Angel's Billabong, in one unhurried day.",
+        "description": "The island's signature west-side viewpoints, arranged into a single day at a pace that leaves room to actually enjoy each one, not just tick them off.",
+        "highlights": [
+          "The island's three most iconic viewpoints in one trip",
+          "Paced to avoid the busiest tour-bus hours"
+        ],
+        "practicalNote": "Full day, including the boat crossing from Bali.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange the West Penida Tour."
+      },
+      "east-penida-tour": {
+        "title": "East Penida Tour",
+        "hook": "Diamond Beach and Atuh Beach, the island's quieter side.",
+        "description": "Nusa Penida's eastern viewpoints see far fewer visitors than the west side — a good choice if you'd rather spend the day somewhere less crowded, at an easier pace.",
+        "highlights": [
+          "The island's quieter, less-visited viewpoints",
+          "A more relaxed pace than the west-side circuit"
+        ],
+        "practicalNote": "Full day, including the boat crossing from Bali.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange the East Penida Tour."
+      },
+      "private-island-tour": {
+        "title": "Private Island Tour",
+        "hook": "Your own boat, driver, and route — nobody else's schedule.",
+        "description": "A fully private day around Nusa Penida, built around what you actually want to see, at your own pace, with no group and no fixed itinerary to follow.",
+        "highlights": [
+          "A private boat, driver, and vehicle for the day",
+          "An itinerary built entirely around your preferences"
+        ],
+        "practicalNote": "The right choice if a shared group tour isn't for you.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Private Island Tour of Nusa Penida."
+      }
+    },
+    "nusa-lembongan": {
+      "snorkeling": {
+        "title": "Snorkeling",
+        "hook": "Coral gardens and reef fish, a short swim from the boat.",
+        "description": "Calm, shallow reef sites around Lembongan and its neighbouring islands — an easy, relaxed way to spend a morning in the water, suited to confident swimmers and first-timers alike.",
+        "highlights": [
+          "Shallow, calm sites suited to all confidence levels",
+          "Full snorkel gear provided"
+        ],
+        "practicalNote": "Morning trips usually have the calmest water.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Snorkeling around Nusa Lembongan."
+      },
+      "scuba-diving": {
+        "title": "Scuba Diving",
+        "hook": "Mola mola, mantas, and a strong current or two.",
+        "description": "Lembongan's dive sites are known for their currents as much as their marine life — we match you with operators experienced in these waters, at a level suited to your certification.",
+        "highlights": [
+          "Sites known for mola mola in season",
+          "Matched to your certification and comfort with current"
+        ],
+        "practicalNote": "Some sites suit experienced divers only — we'll advise honestly.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving around Nusa Lembongan."
+      },
+      "devils-tear": {
+        "title": "Devil's Tear",
+        "hook": "Waves exploding through a natural rock blowhole.",
+        "description": "A dramatic stretch of coastline where the surf forces itself through a gap in the cliffs — best seen, from a safe distance, when the swell is up, especially near sunset.",
+        "highlights": [
+          "Best at sunset, when the light and swell align",
+          "A short, easy walk from the road"
+        ],
+        "practicalNote": "Stay well back from the cliff edge — the surf is genuinely powerful.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Devil's Tear."
+      },
+      "dream-beach": {
+        "title": "Dream Beach",
+        "hook": "White sand and turquoise water, without Bali's crowds.",
+        "description": "One of Lembongan's most beautiful stretches of coastline, with far fewer people than its mainland equivalents — a good spot to simply spend an afternoon by the water.",
+        "highlights": [
+          "A quieter alternative to Bali's busier beaches",
+          "Beach clubs nearby, if you'd like the day to continue"
+        ],
+        "practicalNote": "Easily paired with Devil's Tear, a short walk away.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Dream Beach."
+      },
+      "mangrove-tour": {
+        "title": "Mangrove Tour",
+        "hook": "A quiet paddle through Lembongan's mangrove channels.",
+        "description": "A slow boat or kayak through the island's mangrove forest — herons, crabs, and a genuinely peaceful hour away from the beaches, especially early in the morning.",
+        "highlights": [
+          "A calm, unhurried way to see a different side of the island",
+          "Good for photography, especially in the early light"
+        ],
+        "practicalNote": "Best in the morning, before the wind picks up.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Mangrove Tour in Nusa Lembongan."
+      },
+      "yellow-bridge": {
+        "title": "Yellow Bridge",
+        "hook": "The bridge connecting Lembongan to quieter Nusa Ceningan.",
+        "description": "A short, photogenic crossing linking Lembongan to its smaller neighbour Ceningan — a natural stop on the way to Ceningan's own viewpoints and blue lagoon.",
+        "highlights": [
+          "The gateway to Nusa Ceningan's quieter side",
+          "A quick, easy stop worth the short detour"
+        ],
+        "practicalNote": "Best combined with a wider Lembongan-Ceningan loop.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit the Yellow Bridge."
+      },
+      "kayaking": {
+        "title": "Kayaking",
+        "hook": "A slow paddle along Lembongan's sheltered coastline.",
+        "description": "Calm water and an easy pace make this one of the more relaxed ways to see the island's coast — no experience needed, just a bit of time and the willingness to get a little wet.",
+        "highlights": [
+          "Suited to complete beginners",
+          "A relaxed, low-effort way to see the coastline"
+        ],
+        "practicalNote": "Morning sessions usually have the calmest conditions.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Kayaking in Nusa Lembongan."
+      },
+      "stand-up-paddleboarding": {
+        "title": "Stand-Up Paddleboarding",
+        "hook": "Calm, clear water — easier than it looks.",
+        "description": "Lembongan's sheltered bays are some of the best paddleboarding water on the island — a gentle, balancing sort of morning that's more relaxing than athletic.",
+        "highlights": [
+          "Sheltered, calm water suited to beginners",
+          "Boards and basic instruction included"
+        ],
+        "practicalNote": "Best in the early morning, before boat traffic picks up.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Stand-Up Paddleboarding in Nusa Lembongan."
+      }
+    },
+    "gili-islands": {
+      "turtle-snorkeling": {
+        "title": "Turtle Snorkeling",
+        "hook": "Swimming alongside wild sea turtles, close to shore.",
+        "description": "The Gilis have one of the most reliable wild turtle populations in Indonesia — a short boat ride out to reef shallows where sightings are close to guaranteed, not just hoped for.",
+        "highlights": [
+          "Among the most reliable turtle sightings in Indonesia",
+          "Suitable for confident swimmers of any experience level"
+        ],
+        "practicalNote": "Morning trips generally offer the calmest water.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Turtle Snorkeling in the Gili Islands."
+      },
+      "scuba-diving": {
+        "title": "Scuba Diving",
+        "hook": "Warm, clear water and some of Lombok's best reef.",
+        "description": "The Gilis offer some of the most accessible diving in the region — gentle currents, warm water, and healthy reef, well suited to newly certified divers as well as experienced ones.",
+        "highlights": [
+          "Gentle conditions, well suited to newer divers",
+          "PADI courses available if you're not yet certified"
+        ],
+        "practicalNote": "A good choice for a first open-water certification.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving in the Gili Islands."
+      },
+      "bicycle-tour": {
+        "title": "Bicycle Tour",
+        "hook": "No cars on the Gilis — a bicycle is how you actually get around.",
+        "description": "With no motor vehicles allowed on the islands, a bicycle loop is the easiest way to see the coastline properly — beaches, villages, and a genuinely unhurried pace throughout.",
+        "highlights": [
+          "The islands' cars-free rule makes this the natural way to explore",
+          "A relaxed loop past beaches and small villages"
+        ],
+        "practicalNote": "Best in the cooler morning or late afternoon hours.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Bicycle Tour of the Gili Islands."
+      },
+      "island-hopping": {
+        "title": "Island Hopping",
+        "hook": "All three Gilis, and the very different feel of each.",
+        "description": "Gili Trawangan, Meno, and Air each have a distinct character — one lively, one quiet, one somewhere in between — and a day hopping between them is the easiest way to find yours.",
+        "highlights": [
+          "A taste of all three islands' very different characters",
+          "A private boat, timed around your preferences"
+        ],
+        "practicalNote": "Full day, including boat transfers between islands.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Island Hopping around the Gilis."
+      },
+      "sunset-cruise": {
+        "title": "Sunset Cruise",
+        "hook": "The Gilis' famously good sunsets, seen from the water.",
+        "description": "A relaxed evening boat out onto calm water, timed for one of the best sunsets in the region — quiet, unhurried, and a genuinely good way to close a day on the islands.",
+        "highlights": [
+          "Timed precisely for sunset",
+          "A calm, quiet alternative to a beach bar crowd"
+        ],
+        "practicalNote": "Evening departure, roughly ninety minutes on the water.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Sunset Cruise in the Gili Islands."
+      },
+      "beach-clubs": {
+        "title": "Beach Clubs",
+        "hook": "A relaxed afternoon by the water, done properly.",
+        "description": "We arrange access to the Gilis' better beach clubs — the ones worth the visit, not just the loudest — for an afternoon that's social without being overwhelming.",
+        "highlights": [
+          "Chosen for atmosphere, not just popularity",
+          "Suited to a relaxed afternoon or a livelier evening, your call"
+        ],
+        "practicalNote": "We'll match the venue to the mood you're after.",
+        "whatsappMessage": "Hi Nivara, I'd like recommendations for Beach Clubs in the Gili Islands."
+      },
+      "horseback-riding-beach": {
+        "title": "Horseback Riding on the Beach",
+        "hook": "A slow ride along the shoreline, at sunset if you'd like.",
+        "description": "A gentle, guided ride along the Gilis' quiet sand — well suited to first-time riders, and a genuinely memorable way to see the coastline at a walking pace.",
+        "highlights": [
+          "Suitable for first-time riders",
+          "Timed for sunset on request"
+        ],
+        "practicalNote": "Around 45 minutes; no riding experience required.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Horseback Riding on the Beach in the Gilis."
+      }
+    },
+    "uluwatu-jimbaran": {
+      "uluwatu-temple": {
+        "title": "Uluwatu Temple",
+        "hook": "A sea temple perched on a 70-metre clifftop.",
+        "description": "One of Bali's most dramatically sited temples, built directly into limestone cliffs above the Indian Ocean — timed for late afternoon, when the light and the temperature both cooperate.",
+        "highlights": [
+          "Timed for the late-afternoon light",
+          "Sarongs provided, guidance on temple etiquette included"
+        ],
+        "practicalNote": "Keep an eye on belongings — the resident macaques are opportunists.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Uluwatu Temple."
+      },
+      "kecak-fire-dance": {
+        "title": "Kecak Fire Dance",
+        "hook": "A hundred-strong chorus, fire, and a sunset backdrop.",
+        "description": "A traditional Balinese trance dance performed at Uluwatu's clifftop amphitheatre, with the sun setting into the ocean behind the performers — best paired directly with a temple visit.",
+        "highlights": [
+          "Performed at sunset, in the clifftop amphitheatre itself",
+          "Tickets and seating arranged in advance"
+        ],
+        "practicalNote": "Arrive early for a clear view; the performance runs about an hour.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange the Kecak Fire Dance."
+      },
+      "melasti-beach": {
+        "title": "Melasti Beach",
+        "hook": "Turquoise water beneath dramatic white limestone cliffs.",
+        "description": "A striking beach reached by a road carved directly through the cliffs — clear water, soft sand, and some of the most photogenic scenery on this stretch of coast.",
+        "highlights": [
+          "A dramatic approach road, carved through the cliffs",
+          "Genuinely swimmable water, not just a viewpoint"
+        ],
+        "practicalNote": "Best in the morning before the day's heat builds.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Melasti Beach."
+      },
+      "padang-padang-beach": {
+        "title": "Padang Padang Beach",
+        "hook": "A small cove, a cave entrance, and excellent surf.",
+        "description": "A compact, striking beach reached through a narrow cave passage in the rock — popular with surfers, and just as good for anyone happy to watch from the sand.",
+        "highlights": [
+          "A distinctive cave entrance down to the beach",
+          "A well-known surf break, good for watching or joining"
+        ],
+        "practicalNote": "Can get busy midday — mornings are quieter.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Padang Padang Beach."
+      },
+      "bingin-beach": {
+        "title": "Bingin Beach",
+        "hook": "Clifftop warungs, a hidden cove, and a proper surf break.",
+        "description": "A quieter stretch of coast below a cliffside cluster of cafes and villas — the walk down is part of the charm, and the swell here draws a genuinely dedicated surf crowd.",
+        "highlights": [
+          "A quieter alternative to the area's busier beaches",
+          "Clifftop cafes with genuinely good ocean views"
+        ],
+        "practicalNote": "The descent involves stairs — comfortable footwear helps.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Bingin Beach."
+      },
+      "jimbaran-seafood-dinner": {
+        "title": "Jimbaran Seafood Dinner",
+        "hook": "Bare feet in the sand, fresh catch, the day's last light.",
+        "description": "Tables set directly on Jimbaran's sand as the sun goes down, with the day's catch grilled simply and well — one of the few Bali evenings that genuinely lives up to the photos.",
+        "highlights": [
+          "A table arranged directly on the sand",
+          "Fresh, simply grilled seafood, chosen with you"
+        ],
+        "practicalNote": "Best started just before sunset.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Jimbaran Seafood Dinner."
+      },
+      "cliffside-dining-experience": {
+        "title": "Cliffside Dining Experience",
+        "hook": "Dinner with the Indian Ocean laid out beneath you.",
+        "description": "A table on one of Uluwatu's clifftop terraces, with uninterrupted ocean views and a menu built around the setting — a fitting way to close a day on this coast.",
+        "highlights": [
+          "A clifftop table, chosen for the view",
+          "Paired well with an earlier Uluwatu temple visit"
+        ],
+        "practicalNote": "Reservations recommended, especially around sunset.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange a Cliffside Dining Experience."
+      },
+      "garuda-wisnu-kencana": {
+        "title": "Garuda Wisnu Kencana (GWK)",
+        "hook": "One of the tallest statues in the world, and the park around it.",
+        "description": "A monumental statue of Vishnu riding the mythical Garuda, set within a large cultural park with galleries, gardens, and regular cultural performances — an easy half-day stop.",
+        "highlights": [
+          "One of the world's tallest statues, up close",
+          "Cultural performances run throughout the day"
+        ],
+        "practicalNote": "Best combined with a Uluwatu day, roughly on the way.",
+        "whatsappMessage": "Hi Nivara, I'd like to visit Garuda Wisnu Kencana."
+      },
+      "surf-lessons": {
+        "title": "Surf Lessons",
+        "hook": "Bali's famous breaks, taught properly from the very first wave.",
+        "description": "Patient, qualified instructors and a beach suited to your level — whether that's your first time standing on a board or you're looking to refine what you already know.",
+        "highlights": [
+          "Instructors matched to complete beginners through to improvers",
+          "Boards and safety gear included"
+        ],
+        "practicalNote": "Morning sessions usually have the gentlest conditions.",
+        "whatsappMessage": "Hi Nivara, I'd like to arrange Surf Lessons near Uluwatu."
+      }
+    }
+  },
+  "journeys": {
+    "honeymoon": {
+      "title": "Honeymoon",
+      "hook": "Privacy, romance, and not a single logistics worry.",
+      "description": "Built for two, with quiet dinners, private transport, and a pace that leaves room to simply be together — every detail arranged so the only thing left to plan is each other.",
+      "whatsappMessage": "Hi Nivara, we'd like to talk about planning our honeymoon."
+    },
+    "couple-escape": {
+      "title": "Couple Escape",
+      "hook": "A shorter trip, still shaped entirely around the two of you.",
+      "description": "For a long weekend or a week — a private itinerary built around what you both actually want, without the compromises of a fixed package.",
+      "whatsappMessage": "Hi Nivara, we'd like to talk about planning a couple's escape."
+    },
+    "family-holiday": {
+      "title": "Family Holiday",
+      "hook": "A pace that works for everyone, from toddlers to grandparents.",
+      "description": "Car seats, rest stops, and days shaped around your children's actual rhythms — not an itinerary that looks good on paper but exhausts everyone by lunchtime.",
+      "whatsappMessage": "Hi Nivara, we'd like to talk about planning a family holiday."
+    },
+    "friends-getaway": {
+      "title": "Friends Getaway",
+      "hook": "A group trip that still feels personal, not like a tour bus.",
+      "description": "Villas built for groups, days that flex around different energy levels, and evenings that actually match what your particular group of friends enjoys.",
+      "whatsappMessage": "Hi Nivara, we'd like to talk about planning a friends' getaway."
+    },
+    "solo-adventure": {
+      "title": "Solo Adventure",
+      "hook": "Independence, with someone still looking out for you.",
+      "description": "A trip shaped entirely around your own pace and interests, with the reassurance of a trusted local contact throughout — as independent or as guided as you'd like it to be.",
+      "whatsappMessage": "Hi Nivara, I'd like to talk about planning a solo trip."
+    },
+    "wellness-retreat": {
+      "title": "Wellness Retreat",
+      "hook": "A trip built around rest, not a checklist of sights.",
+      "description": "Yoga, traditional healing, quiet mornings, and days with real space in them — for when the point of the trip is actually slowing down.",
+      "whatsappMessage": "Hi Nivara, I'd like to talk about planning a wellness retreat."
+    },
+    "luxury-escape": {
+      "title": "Luxury Escape",
+      "hook": "Bali's finest villas, drivers, and experiences, arranged as one trip.",
+      "description": "For a trip with no compromises — private villas, a dedicated driver throughout, and access to the island's best experiences, all arranged as a single, seamless itinerary.",
+      "whatsappMessage": "Hi Nivara, I'd like to talk about planning a luxury escape."
+    }
+  },
+  "customItinerary": {
+    "eyebrow": "Custom Itinerary",
+    "headline": "Tell us the shape of the trip. We'll design the rest.",
+    "intro": "Some trips don't fit a fixed itinerary. If you already know the shape of what you're after — a celebration, a slower week, a trip only your group would take — this is where we build it with you, one honest conversation at a time.",
+    "journeysHeading": "Where would you like to begin?",
+    "conciergeHeading": "A concierge, not a form",
+    "conciergeText": "There's no questionnaire to fill out. Tell us what you have in mind, and we'll shape a private itinerary around it — drivers, stays, and experiences, arranged as one trip, not a list of bookings.",
+    "ctaLabel": "Design My Journey",
+    "whatsappMessage": "Hi Nivara, I'd like to design a custom Bali itinerary."
+  }
+}

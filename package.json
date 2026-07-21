@@ -1,0 +1,46 @@
+{
+  "name": "nivara-bali",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "images:list": "node scripts/image-gen/generate.mjs --list",
+    "images:dry-run": "node scripts/image-gen/generate.mjs --dry-run",
+    "images:generate": "node scripts/image-gen/generate.mjs",
+    "images:optimize-existing": "node scripts/image-gen/optimize-existing.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^2.12.0",
+    "@radix-ui/react-slot": "^1.1.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.42.2",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.25",
+    "lucide-react": "^0.454.0",
+    "next": "^15.0.0",
+    "next-intl": "^4.13.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.3",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.1.0",
+    "@opennextjs/cloudflare": "^1.20.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.0.0",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.112.0"
+  }
+}

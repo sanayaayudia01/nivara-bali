@@ -1,0 +1,1 @@
+A quiet stretch of sand at last light, a few traditional outrigger fishing boats resting on the shore for the evening, warm dusk glow low on the horizon, the water calm and barely rippling, nobody else in frame.

@@ -1,0 +1,1 @@
+Terraced emerald rice paddies at dawn, thin mist still settled in the low folds of the terraces, a narrow stone footpath leading the eye through the middle distance, soft golden light just beginning to break through the mist over the hillside.

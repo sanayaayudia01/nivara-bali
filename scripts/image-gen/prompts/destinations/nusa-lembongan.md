@@ -1,0 +1,1 @@
+A shallow turquoise lagoon at soft midday light, a single traditional wooden jukung outrigger boat resting in the shallows, rows of seaweed-farming stakes visible in the distance across the water, the mood calm and unhurried.

@@ -1,0 +1,1 @@
+The dramatic cliffside coastline near Kelingking at golden hour: layered limestone cliffs plunging toward turquoise water far below, a single small wooden boat visible near the shoreline for scale, no crowds, no railings or tourist infrastructure in frame — just the raw coastline under warm late-afternoon light.

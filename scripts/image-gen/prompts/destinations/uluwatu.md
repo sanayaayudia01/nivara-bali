@@ -1,0 +1,1 @@
+A limestone clifftop high above the Indian Ocean at sunset, a small temple silhouette visible in the distance against the glowing sky, warm dusk light skimming across the grass and rock, the ocean stretching out hazy and quiet below.

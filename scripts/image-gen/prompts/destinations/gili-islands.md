@@ -1,0 +1,1 @@
+A car-free sandy lane lined with leaning palms, opening at the far end onto a pale turquoise shoreline, a single bicycle leaning against a low wooden fence in the foreground, quiet early-morning light with long soft shadows.
