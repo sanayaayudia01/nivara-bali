@@ -12,7 +12,7 @@ interface StructuredDataProps {
  * Deliberately doesn't fabricate data we don't have (no street address, no
  * price range) — every field here traces back to real content already on
  * the site (contact.whatsappNumber, contact.instagramHandle, the hero
- * photo).
+ * photo, the brand logo mark).
  */
 export function StructuredData({ locale, description }: StructuredDataProps) {
   const jsonLd = {
@@ -21,6 +21,7 @@ export function StructuredData({ locale, description }: StructuredDataProps) {
     name: SITE_NAME,
     description,
     url: absoluteUrl(locale),
+    logo: `${SITE_URL}/images/brand/nivara-logo-mark.png`,
     image: `${SITE_URL}/images/hero/Hero.png`,
     telephone: "+62-878-6168-1567",
     address: {

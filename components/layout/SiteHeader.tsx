@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Instagram, Menu, MessageCircle, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
@@ -257,12 +258,22 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <Link href="/" className="leading-none">
-          <span className="block font-serif text-xl tracking-[0.14em] text-charcoal">
-            NIVARA
-          </span>
-          <span className="mt-0.5 block text-[0.6rem] uppercase tracking-[0.42em] text-gold">
-            Bali
+        <Link href="/" className="flex items-center gap-3 leading-none">
+          <Image
+            src="/images/brand/nivara-logo-mark.png"
+            alt="Nivara Bali"
+            width={355}
+            height={333}
+            priority
+            className="h-9 w-auto"
+          />
+          <span>
+            <span className="block font-serif text-xl tracking-[0.14em] text-charcoal">
+              NIVARA
+            </span>
+            <span className="mt-0.5 block text-[0.6rem] uppercase tracking-[0.42em] text-gold">
+              Bali
+            </span>
           </span>
         </Link>
 
