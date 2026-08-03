@@ -94,7 +94,7 @@ async function main() {
   // 1. Reference portrait — the identity lock for every chapter shot below.
   if (!shouldSkip(CHARACTER_ANCHOR_PATH, args.force)) {
     console.log("generating: reference portrait ...");
-    const { buffer, mimeType } = await generateImage({
+    const { buffer } = await generateImage({
       prompt: composeCharacterPrompt(REFERENCE_PROMPT, { anchored: false }),
       anchorImagePart: null,
       aspectRatio: "3:4",
