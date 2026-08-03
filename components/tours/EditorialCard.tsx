@@ -33,12 +33,12 @@ export function EditorialCard({ href, title, hook, revealIndex = 0 }: EditorialC
       >
         <motion.div
           style={{ rotateX, rotateY }}
-          className="border border-border/70 bg-paper p-9 shadow-[0_2px_10px_-4px_rgba(31,58,52,0.12)] transition-all duration-300 hover:border-gold/60 hover:shadow-[0_18px_36px_-14px_rgba(31,58,52,0.3)]"
+          className="border border-bone/20 bg-black/10 p-9 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.25)] backdrop-blur-sm transition-all duration-300 hover:border-gold/60 hover:shadow-[0_18px_36px_-14px_rgba(0,0,0,0.4)]"
         >
           <span className="block h-px w-8 bg-gold/50 transition-all duration-300 group-hover:w-14 group-hover:bg-gold" />
-          <h3 className="mt-5 font-serif text-xl text-charcoal">{title}</h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-charcoal/70">{hook}</p>
-          <span className="mt-5 inline-block text-xs uppercase tracking-wide text-charcoal/50 transition-colors group-hover:text-gold">
+          <h3 className="mt-5 font-serif text-xl text-bone">{title}</h3>
+          <p className="mt-2.5 text-sm leading-relaxed text-bone/70">{hook}</p>
+          <span className="mt-5 inline-block text-xs uppercase tracking-wide text-bone/50 transition-colors group-hover:text-gold">
             →
           </span>
         </motion.div>

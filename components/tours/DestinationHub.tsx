@@ -12,6 +12,11 @@ interface DestinationHubProps {
   slug: ExperienceSlug;
 }
 
+// Cycled across a destination's category sections so a hub with several
+// categories (Ubud has seven) still reads as a sequence of distinct
+// atmospheres rather than one mood repeated block after block.
+const CATEGORY_MOODS = ["mood-sand", "mood-sage", "mood-clay"];
+
 /**
  * A destination Tour page opens a curated, categorized collection of
  * activities rather than a single static page — the destination-hub layer
@@ -48,32 +53,36 @@ export async function DestinationHub({ slug }: DestinationHubProps) {
         intro={t(`${slug}.description`)}
       />
 
-      {categorized.map(({ category, items }) => (
-        <section key={category} className="mx-auto max-w-6xl px-6 pb-16">
-          <Reveal>
-            <h2 className="text-center font-serif text-2xl text-charcoal">{tc(category)}</h2>
-          </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((activity, index) => (
-              <EditorialCard
-                key={activity.slug}
-                href={`/tours/${slug}/${activity.slug}`}
-                title={ta(`${slug}.${activity.slug}.title`)}
-                hook={ta(`${slug}.${activity.slug}.hook`)}
-                revealIndex={index}
-              />
-            ))}
+      {categorized.map(({ category, items }, categoryIndex) => (
+        <section key={category} className={CATEGORY_MOODS[categoryIndex % CATEGORY_MOODS.length]}>
+          <div className="mx-auto max-w-6xl px-6 py-16">
+            <Reveal>
+              <h2 className="text-center font-serif text-2xl text-bone">{tc(category)}</h2>
+            </Reveal>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((activity, index) => (
+                <EditorialCard
+                  key={activity.slug}
+                  href={`/tours/${slug}/${activity.slug}`}
+                  title={ta(`${slug}.${activity.slug}.title`)}
+                  hook={ta(`${slug}.${activity.slug}.hook`)}
+                  revealIndex={index}
+                />
+              ))}
+            </div>
           </div>
         </section>
       ))}
 
-      <section className="mx-auto max-w-xl px-6 pb-24 text-center">
-        <Reveal>
-          <p className="text-sm text-charcoal/60">{t(`${slug}.practicalNote`)}</p>
-          <div className="mt-6">
-            <WhatsAppButton message={t(`${slug}.whatsappMessage`)} placement="inline" />
-          </div>
-        </Reveal>
+      <section className="mood-earth">
+        <div className="mx-auto max-w-xl px-6 py-24 text-center">
+          <Reveal>
+            <p className="text-sm text-bone/70">{t(`${slug}.practicalNote`)}</p>
+            <div className="mt-6">
+              <WhatsAppButton message={t(`${slug}.whatsappMessage`)} placement="inline" />
+            </div>
+          </Reveal>
+        </div>
       </section>
     </>
   );

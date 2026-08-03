@@ -10,7 +10,10 @@
     "images:list": "node scripts/image-gen/generate.mjs --list",
     "images:dry-run": "node scripts/image-gen/generate.mjs --dry-run",
     "images:generate": "node scripts/image-gen/generate.mjs",
-    "images:optimize-existing": "node scripts/image-gen/optimize-existing.mjs"
+    "images:optimize-existing": "node scripts/image-gen/optimize-existing.mjs",
+    "character:list": "node scripts/image-gen/generate-character.mjs --list",
+    "character:dry-run": "node scripts/image-gen/generate-character.mjs --dry-run",
+    "character:generate": "node scripts/image-gen/generate-character.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.12.0",

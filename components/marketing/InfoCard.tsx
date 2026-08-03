@@ -26,15 +26,15 @@ export function InfoCard({ title, description, index, revealIndex = 0 }: InfoCar
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
         style={{ rotateX, rotateY }}
-        className="border border-border/70 bg-sand/40 p-6"
+        className="border border-bone/20 bg-black/10 p-6 backdrop-blur-sm"
       >
         {typeof index === "number" ? (
-          <span className="font-mono text-xs text-forest">
+          <span className="font-mono text-xs text-bone/70">
             {String(index).padStart(2, "0")}
           </span>
         ) : null}
-        <h3 className="mt-2 font-serif text-lg text-charcoal">{title}</h3>
-        <p className="mt-2 text-sm text-charcoal/70">{description}</p>
+        <h3 className="mt-2 font-serif text-lg text-bone">{title}</h3>
+        <p className="mt-2 text-sm text-bone/70">{description}</p>
       </motion.div>
     </Reveal>
   );

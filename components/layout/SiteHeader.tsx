@@ -43,14 +43,14 @@ function NavItem({ label, active, onClick, ariaExpanded }: NavItemProps) {
       aria-expanded={ariaExpanded}
       className={cn(
         "group relative py-1 text-xs uppercase tracking-[0.15em] transition-colors duration-300",
-        active ? "text-charcoal" : "text-charcoal/70 hover:text-charcoal"
+        active ? "text-bone" : "text-bone/70 hover:text-bone"
       )}
     >
       {label}
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-forest transition-transform duration-300 ease-out group-hover:scale-x-100",
+          "absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100",
           active && "scale-x-100"
         )}
       />
@@ -70,11 +70,11 @@ function ContactPanelContent() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppClick({ location: pathname, placement: "inline" })}
-        className="flex items-center gap-3 text-charcoal/80 transition-colors hover:text-charcoal"
+        className="flex items-center gap-3 text-bone/80 transition-colors hover:text-bone"
       >
-        <MessageCircle className="h-5 w-5 text-forest" aria-hidden="true" />
+        <MessageCircle className="h-5 w-5 text-gold" aria-hidden="true" />
         <span>
-          <span className="block text-xs uppercase tracking-wide text-charcoal/50">
+          <span className="block text-xs uppercase tracking-wide text-bone/50">
             {t("whatsappLabel")}
           </span>
           {t("whatsappNumber")}
@@ -84,11 +84,11 @@ function ContactPanelContent() {
         href={instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-3 text-charcoal/80 transition-colors hover:text-charcoal"
+        className="flex items-center gap-3 text-bone/80 transition-colors hover:text-bone"
       >
-        <Instagram className="h-5 w-5 text-forest" aria-hidden="true" />
+        <Instagram className="h-5 w-5 text-gold" aria-hidden="true" />
         <span>
-          <span className="block text-xs uppercase tracking-wide text-charcoal/50">
+          <span className="block text-xs uppercase tracking-wide text-bone/50">
             {t("instagramLabel")}
           </span>
           {t("instagramHandle")}
@@ -114,12 +114,12 @@ function MobileAccordionItem({
   children,
 }: MobileAccordionItemProps) {
   return (
-    <div className="border-t border-border/40 first:border-t-0">
+    <div className="border-t border-bone/15 first:border-t-0">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between py-3 text-left text-xs uppercase tracking-[0.15em] text-charcoal/80"
+        className="flex w-full items-center justify-between py-3 text-left text-xs uppercase tracking-[0.15em] text-bone/80"
       >
         {label}
         <ChevronDown
@@ -158,6 +158,14 @@ export function SiteHeader() {
   const [mobileExpanded, setMobileExpanded] = useState<PanelKey | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
+
+  // Hero-aware transparency (2026-08-03 hero redesign, product ask): on the
+  // homepage only, before any scroll, the header goes fully transparent so
+  // it "disappears" into the hero photograph — logo/nav already render in
+  // the light "bone" tone, so no new colors are needed for this to read.
+  // Past 8px of scroll, or on any other route, this falls straight back to
+  // the site's existing brand-bg-translucent dark header, unchanged.
+  const isHomeHero = pathname === "/" && !scrolled;
 
   useEffect(() => {
     function handleScroll() {
@@ -204,7 +212,7 @@ export function SiteHeader() {
     const el = document.getElementById(anchorId);
     if (!el) return;
     if (lenis) {
-      lenis.scrollTo(el, { offset: -96 });
+      lenis.scrollTo(el, { offset: -80 });
     } else {
       el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
     }
@@ -251,13 +259,14 @@ export function SiteHeader() {
     <header
       ref={containerRef}
       className={cn(
-        "sticky top-0 z-50 border-b bg-paper/90 backdrop-blur-md transition-shadow duration-300",
-        scrolled
-          ? "border-border/60 shadow-[0_1px_20px_-6px_rgba(31,58,52,0.18)]"
-          : "border-transparent shadow-none"
+        "sticky top-0 z-50 border-b transition-[background-color,box-shadow,backdrop-filter] duration-700",
+        isHomeHero && "border-transparent bg-transparent shadow-none backdrop-blur-0",
+        !isHomeHero && "brand-bg-translucent backdrop-blur-md",
+        !isHomeHero && scrolled && "border-bone/15 shadow-[0_1px_20px_-6px_rgba(0,0,0,0.3)]",
+        !isHomeHero && !scrolled && "border-transparent shadow-none"
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-3 leading-none">
           <Image
             src="/images/brand/nivara-logo-mark.png"
@@ -265,10 +274,10 @@ export function SiteHeader() {
             width={355}
             height={333}
             priority
-            className="h-9 w-auto"
+            className="h-9 w-auto brightness-0 invert"
           />
           <span>
-            <span className="block font-serif text-xl tracking-[0.14em] text-charcoal">
+            <span className="block font-serif text-xl tracking-[0.14em] text-bone">
               NIVARA
             </span>
             <span className="mt-0.5 block text-[0.6rem] uppercase tracking-[0.42em] text-gold">
@@ -303,7 +312,7 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? tCommon("closeLabel") : tCommon("menuLabel")}
-            className="text-charcoal md:hidden"
+            className="text-bone md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -318,7 +327,7 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0, scale: 1, transition: dropdownEnterTransition }}
             exit={{ opacity: 0, y: -12, scale: 0.98, transition: dropdownExitTransition }}
             style={{ transformOrigin: "top center" }}
-            className="absolute inset-x-0 top-full z-40 hidden border-b border-border/60 bg-paper shadow-[0_24px_48px_-20px_rgba(31,58,52,0.22)] md:block"
+            className="brand-bg absolute inset-x-0 top-full z-40 hidden border-b border-bone/15 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.35)] md:block"
           >
             <div className="mx-auto max-w-6xl px-6 py-10">
               {openPanel === "contact" ? <ContactPanelContent /> : null}
@@ -334,34 +343,34 @@ export function SiteHeader() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={panelTransition}
-            className="overflow-hidden border-b border-border/60 bg-paper md:hidden"
+            className="brand-bg overflow-hidden border-b border-bone/15 md:hidden"
           >
             <nav aria-label={t("primaryLabel")} className="flex flex-col px-6 py-4">
               <button
                 type="button"
                 onClick={() => handleSectionNavClick(HERO_ANCHOR_ID)}
-                className="border-t border-border/40 py-3 text-left text-xs uppercase tracking-[0.15em] text-charcoal/80 first:border-t-0"
+                className="border-t border-bone/15 py-3 text-left text-xs uppercase tracking-[0.15em] text-bone/80 first:border-t-0"
               >
                 {t("home")}
               </button>
               <button
                 type="button"
                 onClick={() => handleSectionNavClick(DESTINATIONS_ANCHOR_ID)}
-                className="border-t border-border/40 py-3 text-left text-xs uppercase tracking-[0.15em] text-charcoal/80"
+                className="border-t border-bone/15 py-3 text-left text-xs uppercase tracking-[0.15em] text-bone/80"
               >
                 {t("tours")}
               </button>
               <button
                 type="button"
                 onClick={() => handleSectionNavClick(ABOUT_ANCHOR_ID)}
-                className="border-t border-border/40 py-3 text-left text-xs uppercase tracking-[0.15em] text-charcoal/80"
+                className="border-t border-bone/15 py-3 text-left text-xs uppercase tracking-[0.15em] text-bone/80"
               >
                 {t("about")}
               </button>
               <button
                 type="button"
                 onClick={() => handleSectionNavClick(PRIVATE_DRIVER_ANCHOR_ID)}
-                className="border-t border-border/40 py-3 text-left text-xs uppercase tracking-[0.15em] text-charcoal/80"
+                className="border-t border-bone/15 py-3 text-left text-xs uppercase tracking-[0.15em] text-bone/80"
               >
                 {t("privateDriver")}
               </button>

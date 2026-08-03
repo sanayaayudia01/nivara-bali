@@ -31,13 +31,13 @@ export function LocaleSwitcher() {
   }
 
   return (
-    <label className="text-xs uppercase tracking-wide text-charcoal/60">
+    <label className="text-xs uppercase tracking-wide text-bone/60">
       <span className="sr-only">{t("languageLabel")}</span>
       <select
         value={locale}
         disabled={isPending}
         onChange={(event) => handleChange(event.target.value as AppLocale)}
-        className="cursor-pointer border-none bg-transparent text-xs uppercase tracking-wide text-charcoal/70 focus-visible:outline-none"
+        className="cursor-pointer border-none bg-transparent text-xs uppercase tracking-wide text-bone/70 focus-visible:outline-none"
       >
         {routing.locales.map((value) => (
           <option key={value} value={value}>

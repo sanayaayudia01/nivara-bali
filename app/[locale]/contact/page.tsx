@@ -35,7 +35,7 @@ export default async function ContactPage({
       <PageIntro eyebrow={t("eyebrow")} headline={t("headline")} intro={t("intro")}>
         <div className="mt-8 flex flex-col items-center gap-3">
           <WhatsAppButton message={t("whatsappMessage")} placement="inline" />
-          <p className="text-xs text-charcoal/50">{t("reassurance")}</p>
+          <p className="text-xs text-bone/50">{t("reassurance")}</p>
         </div>
       </PageIntro>
     </main>

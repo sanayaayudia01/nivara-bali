@@ -33,8 +33,8 @@
     "decline": "Отклонить"
   },
   "hero": {
-    "headline": "Мы планируем Бали так, как планировали бы для близкого человека.",
-    "subheadline": "более личный способ почувствовать Бали.",
+    "headline": "Бали, каким его помнит <em>свет</em>",
+    "subheadline": "Есть места, которые не посещают. Их созерцают — тихо, в час, когда небо становится золотым.",
     "ctaLabel": "Начать путешествие",
     "whatsappMessage": "Здравствуйте, Nivara, хочу начать планировать поездку на Бали.",
     "scrollHint": "Прокрутите, чтобы увидеть больше"
@@ -67,14 +67,14 @@
   },
   "home": {
     "overviewEyebrow": "Как это работает",
-    "overviewHeadline": "Консьерж, а не каталог.",
+    "overviewHeadline": "Консьерж, <em>а не каталог</em>.",
     "overviewParagraph": "Мы не проводим туры сами. Мы знаем тех, кто делает это лучше всего, и подбираем для вашей поездки нужного партнёра — тихо, лично, через один разговор в WhatsApp.",
-    "highlightsHeading": "Куда мы можем вас отвезти",
+    "highlightsHeading": "Куда мы можем <em>вас</em> отвезти",
     "highlightsCta": "Смотреть все впечатления"
   },
   "about": {
     "eyebrow": "О Nivara",
-    "headline": "Мы рекомендуем каждое впечатление так, будто планируем поездку для человека, которого любим.",
+    "headline": "Мы рекомендуем каждое впечатление так, будто планируем поездку <em>для человека, которого любим</em>.",
     "intro": "Nivara Bali началась с простого разочарования: на острове много хороших операторов и ещё больше посредственных, и почти нет способа отличить одних от других по результатам поиска. Поэтому мы сами провели отбор — тихо, на протяжении многих лет — и создали один надёжный путь.",
     "promiseHeading": "Обещание за каждой рекомендацией",
     "promiseQuote": "Мы рекомендуем каждое впечатление так, будто планируем поездку для человека, которого любим.",
@@ -493,17 +493,6 @@
         "practicalNote": "Best from July to October for mola mola sightings.",
         "whatsappMessage": "Hi Nivara, I'd like to arrange Crystal Bay Snorkeling."
       },
-      "scuba-diving": {
-        "title": "Scuba Diving",
-        "hook": "World-class diving, from mantas to mola mola.",
-        "description": "Nusa Penida is one of the best dive destinations in Indonesia — we match you with trusted local dive operators suited to your certification level, from first dives to advanced drift dives.",
-        "highlights": [
-          "Matched to your certification level and experience",
-          "Sites known for mantas, mola mola, and healthy reef"
-        ],
-        "practicalNote": "Certification required for most sites; PADI courses can be arranged.",
-        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving around Nusa Penida."
-      },
       "west-penida-tour": {
         "title": "West Penida Tour",
         "hook": "Kelingking, Broken Beach, and Angel's Billabong, in one unhurried day.",
@@ -549,17 +538,6 @@
         ],
         "practicalNote": "Morning trips usually have the calmest water.",
         "whatsappMessage": "Hi Nivara, I'd like to arrange Snorkeling around Nusa Lembongan."
-      },
-      "scuba-diving": {
-        "title": "Scuba Diving",
-        "hook": "Mola mola, mantas, and a strong current or two.",
-        "description": "Lembongan's dive sites are known for their currents as much as their marine life — we match you with operators experienced in these waters, at a level suited to your certification.",
-        "highlights": [
-          "Sites known for mola mola in season",
-          "Matched to your certification and comfort with current"
-        ],
-        "practicalNote": "Some sites suit experienced divers only — we'll advise honestly.",
-        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving around Nusa Lembongan."
       },
       "devils-tear": {
         "title": "Devil's Tear",
@@ -639,17 +617,6 @@
         ],
         "practicalNote": "Morning trips generally offer the calmest water.",
         "whatsappMessage": "Hi Nivara, I'd like to arrange Turtle Snorkeling in the Gili Islands."
-      },
-      "scuba-diving": {
-        "title": "Scuba Diving",
-        "hook": "Warm, clear water and some of Lombok's best reef.",
-        "description": "The Gilis offer some of the most accessible diving in the region — gentle currents, warm water, and healthy reef, well suited to newly certified divers as well as experienced ones.",
-        "highlights": [
-          "Gentle conditions, well suited to newer divers",
-          "PADI courses available if you're not yet certified"
-        ],
-        "practicalNote": "A good choice for a first open-water certification.",
-        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving in the Gili Islands."
       },
       "bicycle-tour": {
         "title": "Bicycle Tour",
@@ -862,5 +829,70 @@
     "conciergeText": "There's no questionnaire to fill out. Tell us what you have in mind, and we'll shape a private itinerary around it — drivers, stays, and experiences, arranged as one trip, not a list of bookings.",
     "ctaLabel": "Design My Journey",
     "whatsappMessage": "Hi Nivara, I'd like to design a custom Bali itinerary."
+  },
+  "journey": {
+    "discoverCta": "Discover the Journey",
+    "panelCta": "Start Planning Your Journey",
+    "panelClose": "Close",
+    "scrollHint": "Scroll to continue the journey",
+    "chapters": {
+      "ubud": {
+        "title": "Ubud",
+        "lines": [
+          "Slow mornings.",
+          "Sacred temples.",
+          "Timeless traditions."
+        ]
+      },
+      "uluwatu": {
+        "title": "Uluwatu",
+        "lines": [
+          "Clifftop temples.",
+          "Echoes of the Kecak.",
+          "Fire against the sunset."
+        ]
+      },
+      "nusaPenida": {
+        "title": "Nusa Penida",
+        "lines": [
+          "Wild cliffs.",
+          "Turquoise water.",
+          "The crossing worth making."
+        ]
+      },
+      "nusaLembongan": {
+        "title": "Nusa Lembongan",
+        "lines": [
+          "Quiet mangroves.",
+          "Slower tides.",
+          "An island apart."
+        ]
+      },
+      "giliIslands": {
+        "title": "Gili Islands",
+        "lines": [
+          "No cars, no noise.",
+          "Just clear water.",
+          "And time to drift."
+        ]
+      },
+      "customItinerary": {
+        "title": "Custom Itinerary",
+        "lines": [
+          "Your pace.",
+          "Your places.",
+          "A Bali made for you."
+        ],
+        "items": [
+          "Personalized Journey",
+          "Private Driver",
+          "Hidden Gems",
+          "Family Trips",
+          "Honeymoon",
+          "Wellness Escape",
+          "Luxury Experience"
+        ]
+      }
+    }
   }
 }

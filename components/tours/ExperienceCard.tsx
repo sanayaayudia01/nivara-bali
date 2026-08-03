@@ -14,9 +14,17 @@ interface ExperienceCardProps {
   slug: ExperienceSlug;
   /** Stagger position within a grid — purely cosmetic entrance timing. */
   revealIndex?: number;
+  /** Image aspect ratio — varied per card by the grid that renders these
+   * (see /tours), so the masonry reads as a curated Pinterest-style layout
+   * rather than a uniform row of identical tiles. */
+  imageAspectClassName?: string;
 }
 
-export function ExperienceCard({ slug, revealIndex = 0 }: ExperienceCardProps) {
+export function ExperienceCard({
+  slug,
+  revealIndex = 0,
+  imageAspectClassName = "aspect-[4/3]",
+}: ExperienceCardProps) {
   const t = useTranslations("experiences");
   const { rotateX, rotateY, onPointerMove, onPointerLeave } = useTilt();
   // null for Custom Itinerary (no fixed place) — falls back to the
@@ -24,7 +32,7 @@ export function ExperienceCard({ slug, revealIndex = 0 }: ExperienceCardProps) {
   const scene = getExperienceScene(slug);
 
   return (
-    <Reveal delay={Math.min(revealIndex * 0.08, 0.4)}>
+    <Reveal delay={Math.min(revealIndex * 0.08, 0.4)} className="mb-6 break-inside-avoid">
       <Link
         href={`/tours/${slug}`}
         onPointerMove={onPointerMove}
@@ -42,16 +50,16 @@ export function ExperienceCard({ slug, revealIndex = 0 }: ExperienceCardProps) {
               hasWater={scene.hasWater}
               variant="card"
               priority={revealIndex === 0}
-              className="aspect-[4/3]"
+              className={imageAspectClassName}
             />
           ) : null}
-          <div className="p-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-forest">
+          <div className="bg-black/10 p-6 backdrop-blur-sm">
+            <span className="font-mono text-xs uppercase tracking-widest text-bone/80">
               {t(`${slug}.category`)}
             </span>
-            <h3 className="mt-3 font-serif text-2xl text-charcoal">{t(`${slug}.title`)}</h3>
-            <p className="mt-2 text-sm text-charcoal/70">{t(`${slug}.hook`)}</p>
-            <span className="mt-4 inline-block text-xs uppercase tracking-wide text-charcoal/50 transition-colors group-hover:text-gold">
+            <h3 className="mt-3 font-serif text-2xl text-bone">{t(`${slug}.title`)}</h3>
+            <p className="mt-2 text-sm text-bone/70">{t(`${slug}.hook`)}</p>
+            <span className="mt-4 inline-block text-xs uppercase tracking-wide text-bone/50 transition-colors group-hover:text-gold">
               →
             </span>
           </div>

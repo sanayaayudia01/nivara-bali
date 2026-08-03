@@ -68,14 +68,12 @@ export const activities: Activity[] = [
   { slug: "angels-billabong", destinationSlug: "nusa-penida", category: "nature", order: 5 },
   { slug: "manta-ray-snorkeling", destinationSlug: "nusa-penida", category: "oceanAdventures", order: 6 },
   { slug: "crystal-bay-snorkeling", destinationSlug: "nusa-penida", category: "oceanAdventures", order: 7 },
-  { slug: "scuba-diving", destinationSlug: "nusa-penida", category: "oceanAdventures", order: 8 },
   { slug: "west-penida-tour", destinationSlug: "nusa-penida", category: "islandTours", order: 9 },
   { slug: "east-penida-tour", destinationSlug: "nusa-penida", category: "islandTours", order: 10 },
   { slug: "private-island-tour", destinationSlug: "nusa-penida", category: "islandTours", order: 11 },
 
   // Nusa Lembongan
   { slug: "snorkeling", destinationSlug: "nusa-lembongan", category: "ocean", order: 1 },
-  { slug: "scuba-diving", destinationSlug: "nusa-lembongan", category: "ocean", order: 2 },
   { slug: "devils-tear", destinationSlug: "nusa-lembongan", category: "nature", order: 3 },
   { slug: "dream-beach", destinationSlug: "nusa-lembongan", category: "nature", order: 4 },
   { slug: "mangrove-tour", destinationSlug: "nusa-lembongan", category: "explore", order: 5 },
@@ -85,7 +83,6 @@ export const activities: Activity[] = [
 
   // Gili Islands
   { slug: "turtle-snorkeling", destinationSlug: "gili-islands", category: "oceanAdventures", order: 1 },
-  { slug: "scuba-diving", destinationSlug: "gili-islands", category: "oceanAdventures", order: 2 },
   { slug: "bicycle-tour", destinationSlug: "gili-islands", category: "islandExperiences", order: 3 },
   { slug: "island-hopping", destinationSlug: "gili-islands", category: "islandExperiences", order: 4 },
   { slug: "sunset-cruise", destinationSlug: "gili-islands", category: "sunsetExperiences", order: 5 },

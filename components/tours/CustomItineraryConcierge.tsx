@@ -22,39 +22,43 @@ export async function CustomItineraryConcierge() {
     <>
       <PageIntro eyebrow={t("eyebrow")} headline={t("headline")} intro={t("intro")} />
 
-      <section className="mx-auto max-w-6xl px-6 pb-16">
-        <Reveal>
-          <h2 className="text-center font-serif text-2xl text-charcoal">
-            {t("journeysHeading")}
-          </h2>
-        </Reveal>
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {journeys.map((journey, index) => (
-            <EditorialCard
-              key={journey.slug}
-              href={`/tours/custom-itinerary/${journey.slug}`}
-              title={tj(`${journey.slug}.title`)}
-              hook={tj(`${journey.slug}.hook`)}
-              revealIndex={index}
-            />
-          ))}
+      <section className="mood-sage">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <Reveal>
+            <h2 className="text-center font-serif text-2xl text-bone">
+              {t("journeysHeading")}
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {journeys.map((journey, index) => (
+              <EditorialCard
+                key={journey.slug}
+                href={`/tours/custom-itinerary/${journey.slug}`}
+                title={tj(`${journey.slug}.title`)}
+                hook={tj(`${journey.slug}.hook`)}
+                revealIndex={index}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-xl px-6 pb-24 text-center">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-forest">
-            {t("conciergeHeading")}
-          </p>
-          <p className="mt-4 text-charcoal/70">{t("conciergeText")}</p>
-          <div className="mt-8">
-            <WhatsAppButton
-              message={t("whatsappMessage")}
-              placement="inline"
-              label={t("ctaLabel")}
-            />
-          </div>
-        </Reveal>
+      <section className="mood-earth">
+        <div className="mx-auto max-w-xl px-6 py-24 text-center">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-widest text-bone/80">
+              {t("conciergeHeading")}
+            </p>
+            <p className="mt-4 text-bone/80">{t("conciergeText")}</p>
+            <div className="mt-8">
+              <WhatsAppButton
+                message={t("whatsappMessage")}
+                placement="inline"
+                label={t("ctaLabel")}
+              />
+            </div>
+          </Reveal>
+        </div>
       </section>
     </>
   );

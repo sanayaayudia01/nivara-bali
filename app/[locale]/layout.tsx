@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CookieConsentGate } from "@/components/analytics/CookieConsentGate";
+import { CustomCursor } from "@/components/layout/CustomCursor";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ConsentBannerVisibilityProvider } from "@/components/providers/ConsentBannerContext";
@@ -24,7 +25,9 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FCFBF8",
+  // Matches --forest (#1C261D), the site's dark wall color (header/footer/
+  // mood sections) — was the old terracotta desert-palette accent.
+  themeColor: "#1C261D",
 };
 
 export async function generateMetadata({
@@ -99,6 +102,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={getLocaleFontVariables(locale as AppLocale)}>
       <body>
         <StructuredData locale={locale} description={tMetadata("description")} />
+        <CustomCursor />
         <NextIntlClientProvider messages={messages}>
           <ConsentBannerVisibilityProvider>
             <SmoothScrollProvider>

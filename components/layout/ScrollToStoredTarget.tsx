@@ -28,7 +28,7 @@ export function ScrollToStoredTarget() {
 
     const raf = requestAnimationFrame(() => {
       if (lenis) {
-        lenis.scrollTo(el, { offset: -96 });
+        lenis.scrollTo(el, { offset: -80 });
       } else {
         el.scrollIntoView({ behavior: "auto", block: "start" });
       }

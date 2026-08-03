@@ -45,50 +45,56 @@ export default async function PrivateDriverPage({
 
       <PageIntro eyebrow={t("eyebrow")} headline={t("headline")} intro={t("intro")} />
 
-      <section className="mx-auto max-w-6xl px-6 pb-16">
-        <Reveal>
-          <h2 className="text-center font-serif text-2xl text-charcoal">
-            {t("chartersHeading")}
-          </h2>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {charters.map((charter, index) => (
-            <CharterMiniCard
-              key={charter.slug}
-              title={t(`charters.${charter.slug}.title`)}
-              description={t(`charters.${charter.slug}.description`)}
-              whatsappMessage={t(`charters.${charter.slug}.whatsappMessage`)}
-              revealIndex={index}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-6 pb-16">
-        <Reveal>
-          <h2 className="text-center font-serif text-2xl text-charcoal">
-            {t("pillarsHeading")}
-          </h2>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {pillars.map((pillar, index) => (
-            <InfoCard
-              key={pillar.title}
-              title={pillar.title}
-              description={pillar.description}
-              revealIndex={index}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-xl px-6 pb-24 text-center">
-        <Reveal>
-          <p className="text-sm text-charcoal/60">{t("practicalNote")}</p>
-          <div className="mt-6">
-            <WhatsAppButton message={t("whatsappMessage")} placement="inline" />
+      <section className="mood-sage">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <Reveal>
+            <h2 className="text-center font-serif text-2xl text-bone">
+              {t("chartersHeading")}
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {charters.map((charter, index) => (
+              <CharterMiniCard
+                key={charter.slug}
+                title={t(`charters.${charter.slug}.title`)}
+                description={t(`charters.${charter.slug}.description`)}
+                whatsappMessage={t(`charters.${charter.slug}.whatsappMessage`)}
+                revealIndex={index}
+              />
+            ))}
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      <section className="mood-clay">
+        <div className="mx-auto max-w-5xl px-6 py-16">
+          <Reveal>
+            <h2 className="text-center font-serif text-2xl text-bone">
+              {t("pillarsHeading")}
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {pillars.map((pillar, index) => (
+              <InfoCard
+                key={pillar.title}
+                title={pillar.title}
+                description={pillar.description}
+                revealIndex={index}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mood-earth">
+        <div className="mx-auto max-w-xl px-6 py-24 text-center">
+          <Reveal>
+            <p className="text-sm text-bone/70">{t("practicalNote")}</p>
+            <div className="mt-6">
+              <WhatsAppButton message={t("whatsappMessage")} placement="inline" />
+            </div>
+          </Reveal>
+        </div>
       </section>
     </main>
   );

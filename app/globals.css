@@ -4,20 +4,65 @@
 
 @layer base {
   :root {
-    /* Consumer-psychology-driven brand refresh — deep forest green as the
-       primary/trust color (nature, calm, trust), warm ivory ground, muted
-       gold used strictly as a small accent, neutral (unwarmed) dark text
-       for maximum legibility. Verified against WCAG AA: gold measures only
-       ~2.7:1 on the ivory ground, well under the 4.5:1 text minimum, so
-       it's reserved for hover accents/borders/icons/logotype only — small
-       functional label text uses --forest (11.85:1) instead (see
-       components using text-forest for eyebrows/category labels). */
-    --paper: 45 40% 98%;   /* Background #FCFBF8 */
-    --ivory: 37 36% 96%;   /* Secondary #F8F5F0 */
-    --sand: 41 40% 74%;    /* Supporting Neutral #D8C7A3 */
-    --charcoal: 0 0% 17%;  /* Neutral Text #2C2C2C */
-    --gold: 37 40% 54%;    /* Accent #B8945A — accents/highlights only */
-    --forest: 167 30% 17%; /* Primary #1F3A34 — primary actions + small text */
+    /* Nivara brand palette v3 — cream/forest editorial pass (product ask,
+       2026-08-03: replace the desert/terracotta board with a cooler,
+       darker-contrast palette — a pale cream/parchment light register and
+       a near-black forest dark register, gold/gold-soft as the sole warm
+       accent). Same structural-role system as every previous pass, so
+       existing component code (bg-forest, text-gold, bg-sand,
+       text-charcoal, …) re-skins sitewide just by these variables
+       changing — no component files touched for this:
+         --cream    -> --paper     (light section bg, light text-on-dark)
+         --parchment -> --ivory    (secondary light bg)
+         --forest (dark, near-black green) -> --forest AND --brand-bg (the
+                    previous palette used two different darks for "primary
+                    button" vs. "dark wall"; this palette's one dark value
+                    now serves both roles — see --brand-bg below)
+         --gold     -> --gold      (accent, hairlines, borders)
+         --gold-soft -> --gold-soft (new token — lighter accent, hover
+                    states, labels; also backs --tan, the existing "accent
+                    on dark surfaces" raw token)
+         --ink      -> --charcoal  (body text on light backgrounds)
+       WCAG-verified against actual sRGB relative luminance: ink-on-cream
+       ~15.5:1 (AAA), cream-on-forest ~16.8:1 (AAA — comfortably clears the
+       previous palette's bone-on-brand-bg 5.1–6.6:1 AA). Gold and
+       gold-soft both sit in a 2.7–5.5:1 band against cream — gold stays
+       decorative/large-only against light backgrounds (same rule as the
+       previous palette's terracotta), but reads at full AA+ against the
+       dark forest register, which is where most gold-soft usage
+       (hover/labels on dark sections) actually lives. */
+    --paper: 44 43% 93%;    /* cream      #F5F1E6 */
+    --ivory: 42 42% 88%;    /* parchment  #EDE5D3 */
+    --sand: 40 28% 74%;     /* supporting neutral, between parchment/gold-soft */
+    --charcoal: 30 29% 11%; /* ink        #241C14 */
+    --gold: 39 44% 44%;     /* gold       #A2803F */
+    --gold-soft: 40 44% 62%; /* gold-soft #C9AD73 */
+    --forest: 126 15% 13%;  /* forest     #1C261D */
+
+    /* Raw palette tokens — for the cinematic journey / opening / glass-
+       panel surfaces that deliberately stay dark and atmospheric
+       regardless of the sitewide (light) theme above, or that need a
+       color this role system doesn't otherwise name. Names kept from the
+       previous palette pass (renaming would mean touching every component
+       that reads them); values now point at this palette's closest-role
+       swatch — --cafe-noir and --kombu-green are this pass's two dark
+       gradient stops (ink and forest respectively), --moss-green is a
+       third, distinct deep bronze so 3-stop dark gradients (see
+       CinematicJourney) keep visible depth instead of two stops reading as
+       one flat color. */
+    --cafe-noir: var(--charcoal);  /* ink, #241C14 */
+    --kombu-green: var(--forest);  /* forest, #1C261D */
+    --moss-green: 34 24% 16%;      /* deep bronze-black, third gradient stop */
+    --tan: var(--gold-soft);       /* gold-soft, accent on dark surfaces */
+    --bone: var(--paper);          /* cream, light text on dark surfaces */
+
+    /* The single dark wall background — one flat value, not a gradient
+       (unchanged mechanism from the previous pass — see .mood-*,
+       .brand-bg below — only the color itself changes here). Now points at
+       this palette's one dark forest value instead of a separate
+       terracotta, so the header/footer/mood sections and the (Section 2)
+       intro sequence all share the exact same dark ground. */
+    --brand-bg: var(--forest);
 
     --background: var(--paper);
     --foreground: var(--charcoal);
@@ -29,14 +74,21 @@
     --secondary-foreground: var(--charcoal);
 
     --muted: var(--ivory);
-    --muted-foreground: 0 0% 40%;
+    --muted-foreground: var(--charcoal);
 
     --accent: var(--ivory);
     --accent-foreground: var(--charcoal);
 
-    --border: 41 25% 88%;
-    --input: 41 25% 88%;
+    --border: 40 22% 85%;
+    --input: 40 22% 85%;
     --ring: var(--forest);
+
+    /* Uppercase label/eyebrow/nav-link face (Tailwind's `mono` key, see
+       tailwind.config.ts) — this default is the previous system-mono
+       stack, kept as the fallback for ru/zh-hans (Jost has no Cyrillic or
+       Chinese coverage). The en/id `.variable` class from lib/fonts.ts
+       overrides this to Jost on <html>. */
+    --font-label: ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Soft, not sharp and not pill-shaped — the luxury-hero refinement
        pass asked for gentler corners on buttons/cards than the earlier
@@ -68,6 +120,18 @@
     line-height: 1.15;
   }
 
+  /* Cormorant Garamond (en/id) only ships 400/500 — forcing the shared 600
+     above would synthesize a fake bold, which looks muddy on a fine
+     editorial serif. 500 (not 400) so headings keep some presence against
+     the dark forest sections, while still being a real loaded weight, not
+     synthesized. Scoped by html[lang] rather than changing the shared
+     rule, so ru/zh-hans (whose serif fonts do have a real 600) are
+     untouched. */
+  html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4,
+  html[lang="id"] h1, html[lang="id"] h2, html[lang="id"] h3, html[lang="id"] h4 {
+    font-weight: 500;
+  }
+
   p {
     line-height: 1.7;
   }
@@ -84,9 +148,63 @@
   ::selection {
     background-color: hsl(var(--gold) / 0.25);
   }
+
+  /* Sitewide "old money" photo grade (product ask, 2026-08-03 — "kurang
+     old money", "aesthetic ala pinterest") — one shared, subtle filter
+     applied to every real photograph across the site (Hero, tours cards,
+     destination banners, cinematic journey, homepage split), never to the
+     source files themselves. Slightly desaturated and warmed rather than
+     the raw camera color, closer to a muted film scan than a bright phone
+     photo — and non-destructive/reversible since it's a CSS filter, not a
+     re-export of the image assets. */
+  .photo-grade {
+    filter: saturate(0.86) sepia(0.06) contrast(1.03) brightness(1.01);
+  }
+
+  /* Sitewide custom cursor (see components/layout/CustomCursor.tsx) — this
+     class is only ever added by that component's effect, after it has
+     confirmed a fine pointer and no reduced-motion preference, so touch
+     devices and any pre-hydration paint always keep a real cursor. */
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
 }
 
 @layer utilities {
+  /* Section "moods" — ONE flat color, 2026-07-27 (product ask: "the
+     background of every section should just be one color" /
+     "biar kerasa seperti 1 wall"). All four class names stay
+     (mood-sand/mood-sage/mood-clay/mood-earth — so no JSX needed to
+     change) but alias the exact same flat --brand-bg with no gradient and
+     no per-section decoration — a per-section glow, even a subtle one,
+     repeats at every boundary and reads as "many tiles" rather than one
+     surface. Light Bone text throughout — every section using any of
+     these sets text-bone/text-bone-70 etc. instead of text-charcoal
+     (Tailwind utilities on children don't inherit a parent's `color`, so
+     this can't be automatic). Verified Bone-on-terracotta 5.1–6.6:1. */
+  .mood-sand,
+  .mood-sage,
+  .mood-clay,
+  .mood-earth {
+    background: hsl(var(--brand-bg));
+    color: hsl(var(--bone));
+  }
+
+  /* The one brand background, shared verbatim by everything that isn't a
+     .mood-* section — the intro animation (.opening-bg) and the nav bar
+     (.brand-bg-translucent, opaque .brand-bg for its dropdown/mobile
+     panels) — so the whole page, opening through footer, is one
+     unbroken color rather than several components each shipping their
+     own close-but-not-identical version of "the brand color". */
+  .opening-bg,
+  .brand-bg {
+    background: hsl(var(--brand-bg));
+  }
+  .brand-bg-translucent {
+    background: hsl(var(--brand-bg) / 0.94);
+  }
+
   /* The shared "living scene" vocabulary — used by both the homepage hero
      (single full-viewport photo) and each destination's cinematic scene
      (Explore Bali cards + destination hub banners). Every layer is

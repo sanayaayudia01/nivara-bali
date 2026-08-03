@@ -6,6 +6,11 @@ import { ExperienceCard } from "@/components/tours/ExperienceCard";
 import { SetPageWhatsAppContext } from "@/components/whatsapp/WhatsAppContext";
 import { getExperiences } from "@/lib/content";
 
+// Cycled per card so the grid reads as a curated Pinterest-style masonry
+// (varied crops, uneven column bottoms) rather than a uniform row of
+// identical tiles (product ask, 2026-08-03 — "aesthetic ala pinterest").
+const CARD_ASPECT_CYCLE = ["aspect-[3/4]", "aspect-square", "aspect-[4/3]", "aspect-[4/5]"];
+
 export async function generateMetadata({
   params,
 }: {
@@ -36,11 +41,18 @@ export default async function ToursIndexPage({
 
       <PageIntro eyebrow={t("eyebrow")} headline={t("headline")} intro={t("subheadline")} />
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {experiences.map((experience, index) => (
-            <ExperienceCard key={experience.slug} slug={experience.slug} revealIndex={index} />
-          ))}
+      <section className="mood-clay">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
+            {experiences.map((experience, index) => (
+              <ExperienceCard
+                key={experience.slug}
+                slug={experience.slug}
+                revealIndex={index}
+                imageAspectClassName={CARD_ASPECT_CYCLE[index % CARD_ASPECT_CYCLE.length]}
+              />
+            ))}
+          </div>
         </div>
       </section>
     </main>

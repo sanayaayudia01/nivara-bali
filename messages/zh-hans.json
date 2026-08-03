@@ -33,8 +33,8 @@
     "decline": "拒绝"
   },
   "hero": {
-    "headline": "我们为您规划巴厘岛之旅，如同为挚爱之人规划一样。",
-    "subheadline": "更私人化地感受巴厘岛。",
+    "headline": "巴厘岛，被<em>光</em>铭记的样子",
+    "subheadline": "有些地方不是用来「到访」的，而是在天空染上金色的那一刻，静静地去凝望。",
     "ctaLabel": "开启旅程",
     "whatsappMessage": "您好 Nivara，我想开始规划我的巴厘岛之旅。",
     "scrollHint": "向下滚动，探索更多"
@@ -493,17 +493,6 @@
         "practicalNote": "Best from July to October for mola mola sightings.",
         "whatsappMessage": "Hi Nivara, I'd like to arrange Crystal Bay Snorkeling."
       },
-      "scuba-diving": {
-        "title": "Scuba Diving",
-        "hook": "World-class diving, from mantas to mola mola.",
-        "description": "Nusa Penida is one of the best dive destinations in Indonesia — we match you with trusted local dive operators suited to your certification level, from first dives to advanced drift dives.",
-        "highlights": [
-          "Matched to your certification level and experience",
-          "Sites known for mantas, mola mola, and healthy reef"
-        ],
-        "practicalNote": "Certification required for most sites; PADI courses can be arranged.",
-        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving around Nusa Penida."
-      },
       "west-penida-tour": {
         "title": "West Penida Tour",
         "hook": "Kelingking, Broken Beach, and Angel's Billabong, in one unhurried day.",
@@ -549,17 +538,6 @@
         ],
         "practicalNote": "Morning trips usually have the calmest water.",
         "whatsappMessage": "Hi Nivara, I'd like to arrange Snorkeling around Nusa Lembongan."
-      },
-      "scuba-diving": {
-        "title": "Scuba Diving",
-        "hook": "Mola mola, mantas, and a strong current or two.",
-        "description": "Lembongan's dive sites are known for their currents as much as their marine life — we match you with operators experienced in these waters, at a level suited to your certification.",
-        "highlights": [
-          "Sites known for mola mola in season",
-          "Matched to your certification and comfort with current"
-        ],
-        "practicalNote": "Some sites suit experienced divers only — we'll advise honestly.",
-        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving around Nusa Lembongan."
       },
       "devils-tear": {
         "title": "Devil's Tear",
@@ -639,17 +617,6 @@
         ],
         "practicalNote": "Morning trips generally offer the calmest water.",
         "whatsappMessage": "Hi Nivara, I'd like to arrange Turtle Snorkeling in the Gili Islands."
-      },
-      "scuba-diving": {
-        "title": "Scuba Diving",
-        "hook": "Warm, clear water and some of Lombok's best reef.",
-        "description": "The Gilis offer some of the most accessible diving in the region — gentle currents, warm water, and healthy reef, well suited to newly certified divers as well as experienced ones.",
-        "highlights": [
-          "Gentle conditions, well suited to newer divers",
-          "PADI courses available if you're not yet certified"
-        ],
-        "practicalNote": "A good choice for a first open-water certification.",
-        "whatsappMessage": "Hi Nivara, I'd like to arrange Scuba Diving in the Gili Islands."
       },
       "bicycle-tour": {
         "title": "Bicycle Tour",
@@ -862,5 +829,70 @@
     "conciergeText": "There's no questionnaire to fill out. Tell us what you have in mind, and we'll shape a private itinerary around it — drivers, stays, and experiences, arranged as one trip, not a list of bookings.",
     "ctaLabel": "Design My Journey",
     "whatsappMessage": "Hi Nivara, I'd like to design a custom Bali itinerary."
+  },
+  "journey": {
+    "discoverCta": "Discover the Journey",
+    "panelCta": "Start Planning Your Journey",
+    "panelClose": "Close",
+    "scrollHint": "Scroll to continue the journey",
+    "chapters": {
+      "ubud": {
+        "title": "Ubud",
+        "lines": [
+          "Slow mornings.",
+          "Sacred temples.",
+          "Timeless traditions."
+        ]
+      },
+      "uluwatu": {
+        "title": "Uluwatu",
+        "lines": [
+          "Clifftop temples.",
+          "Echoes of the Kecak.",
+          "Fire against the sunset."
+        ]
+      },
+      "nusaPenida": {
+        "title": "Nusa Penida",
+        "lines": [
+          "Wild cliffs.",
+          "Turquoise water.",
+          "The crossing worth making."
+        ]
+      },
+      "nusaLembongan": {
+        "title": "Nusa Lembongan",
+        "lines": [
+          "Quiet mangroves.",
+          "Slower tides.",
+          "An island apart."
+        ]
+      },
+      "giliIslands": {
+        "title": "Gili Islands",
+        "lines": [
+          "No cars, no noise.",
+          "Just clear water.",
+          "And time to drift."
+        ]
+      },
+      "customItinerary": {
+        "title": "Custom Itinerary",
+        "lines": [
+          "Your pace.",
+          "Your places.",
+          "A Bali made for you."
+        ],
+        "items": [
+          "Personalized Journey",
+          "Private Driver",
+          "Hidden Gems",
+          "Family Trips",
+          "Honeymoon",
+          "Wellness Escape",
+          "Luxury Experience"
+        ]
+      }
+    }
   }
 }

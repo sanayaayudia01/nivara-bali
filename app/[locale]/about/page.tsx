@@ -19,8 +19,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
+  // markup, not rich — the <title> tag needs a plain string, so the <em>
+  // marker in the message is stripped down to its plain text instead of
+  // rendered as a React element (see the page body below for that).
+  const headlinePlain = t.markup("headline", { em: (chunks) => chunks });
   return {
-    title: `${t("headline")} · Nivara Bali`,
+    title: `${headlinePlain} · Nivara Bali`,
     description: t("intro"),
   };
 }
@@ -40,45 +44,55 @@ export default async function AboutPage({
     <main>
       <SetPageWhatsAppContext message={t("whatsappMessage")} />
 
-      <PageIntro eyebrow={t("eyebrow")} headline={t("headline")} intro={t("intro")} />
+      <PageIntro
+        eyebrow={t("eyebrow")}
+        headline={t.rich("headline", { em: (chunks) => <em className="italic">{chunks}</em> })}
+        intro={t("intro")}
+      />
 
-      <section className="mx-auto max-w-2xl px-6 pb-16 text-center">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-forest">
-            {t("promiseHeading")}
-          </p>
-          <blockquote className="mt-4 text-balance font-serif text-2xl italic leading-snug text-charcoal">
-            “{t("promiseQuote")}”
-          </blockquote>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-6 pb-16">
-        <Reveal>
-          <h2 className="text-center font-serif text-2xl text-charcoal">
-            {t("howItWorksHeading")}
-          </h2>
-        </Reveal>
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {steps.map((step, index) => (
-            <InfoCard
-              key={step.title}
-              title={step.title}
-              description={step.description}
-              index={index + 1}
-              revealIndex={index}
-            />
-          ))}
+      <section className="mood-clay">
+        <div className="mx-auto max-w-2xl px-6 py-16 text-center">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-widest text-bone/80">
+              {t("promiseHeading")}
+            </p>
+            <blockquote className="mt-4 text-balance font-serif text-2xl italic leading-snug text-bone">
+              “{t("promiseQuote")}”
+            </blockquote>
+          </Reveal>
         </div>
       </section>
 
-      <section className="mx-auto max-w-xl px-6 pb-24 text-center">
-        <Reveal>
-          <p className="text-charcoal/70">{t("closing")}</p>
-          <div className="mt-6">
-            <WhatsAppButton message={t("whatsappMessage")} placement="inline" />
+      <section className="mood-sage">
+        <div className="mx-auto max-w-5xl px-6 py-16">
+          <Reveal>
+            <h2 className="text-center font-serif text-2xl text-bone">
+              {t("howItWorksHeading")}
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {steps.map((step, index) => (
+              <InfoCard
+                key={step.title}
+                title={step.title}
+                description={step.description}
+                index={index + 1}
+                revealIndex={index}
+              />
+            ))}
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      <section className="mood-earth">
+        <div className="mx-auto max-w-xl px-6 py-24 text-center">
+          <Reveal>
+            <p className="text-bone/80">{t("closing")}</p>
+            <div className="mt-6">
+              <WhatsAppButton message={t("whatsappMessage")} placement="inline" />
+            </div>
+          </Reveal>
+        </div>
       </section>
     </main>
   );

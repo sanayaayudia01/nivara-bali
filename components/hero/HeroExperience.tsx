@@ -4,116 +4,147 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
-import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
-import { SCENE_PARTICLES } from "@/lib/motion/scene-particles";
+import { usePathname } from "@/i18n/navigation";
+import { trackWhatsAppClick } from "@/lib/analytics";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 const HERO_IMAGE = "/images/hero/Hero.png";
 
 /**
- * The hero — one full-viewport cinematic photograph, not a destination
- * carousel (product ask — destination discovery now happens further down,
- * in the "Where we can take you" grid, not as a scroll-driven story pinned
- * to the hero). The only motion here is ambient and looping: a slow Ken
- * Burns breathe on the image, a warm light sweeping across it, and a
- * handful of soft motes drifting through the frame — three independent
- * layers for a sense of depth, entirely time-based, never tied to scroll.
+ * Editorial-luxury hero (2026-08-03 redesign — product ask: "this doesn't
+ * feel like a travel website, it feels like a luxury brand"). Palette here
+ * is intentionally local — Warm Ivory / Deep Espresso / Olive Moss as
+ * arbitrary Tailwind values, not new design tokens — the rest of the site
+ * keeps its existing cream/forest system untouched (scope decision: redesign
+ * the Hero only, not the site).
  *
- * Everything in this file is opted out entirely under prefers-reduced-
- * motion (not slowed down, not simplified — absent), same convention as
- * the rest of the site.
+ * Motion is a single settle, not a loop: the image scales 102% -> 100% once
+ * over 12s, then holds. Headline/subhead/CTA fade up in a 0/300/500ms
+ * stagger. No ambient particles or sunlight sweep — removed from the
+ * previous version, since they read as "flashy" once the rest of the frame
+ * goes this quiet.
  */
 export function HeroExperience() {
   const t = useTranslations("hero");
   const tMetadata = useTranslations("metadata");
   const prefersReducedMotion = useReducedMotion();
 
+  const message = t("whatsappMessage");
+  const href = buildWhatsAppLink(message);
+  const pathname = usePathname();
+
   return (
     <section
       id="hero"
-      className="relative flex h-svh items-center justify-center overflow-hidden text-center"
+      // -mt-20/h-[...+5rem] pulls the photo up underneath the 80px sticky
+      // header (which is transparent in this exact state — see
+      // SiteHeader's isHomeHero) so the image reads edge-to-edge at the
+      // true top of the viewport, with the header floating on top of it
+      // rather than pushing it down.
+      className="relative -mt-20 flex h-[calc(100svh+5rem)] items-end overflow-hidden bg-[#2C2623]"
     >
-      {/* The three ambient layers below are always rendered — never
-          React-conditional on prefers-reduced-motion, since that hook
-          resolves differently on the server (always false) than on a
-          client that actually has it enabled, which produced a genuine
-          hydration mismatch here. Instead the animations themselves are
-          disabled via the `@media (prefers-reduced-motion: reduce)` rule
-          in globals.css, which the server and client agree on identically
-          — a plain CSS media query, not a JS branch. */}
-      <div className="absolute inset-0">
-        <div className="animate-scene-zoom relative h-full w-full">
-          <Image
-            src={HERO_IMAGE}
-            alt={tMetadata("ogImageAlt")}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="animate-scene-sunlight absolute inset-0 opacity-0"
-        style={{
-          background: "radial-gradient(circle, hsl(var(--gold) / 0.55), transparent 60%)",
-          mixBlendMode: "soft-light",
-        }}
-      />
-
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-        {SCENE_PARTICLES.map((particle, i) => (
-          <span
-            key={i}
-            className="animate-scene-particle absolute rounded-full bg-paper opacity-0 blur-[1px]"
-            style={
-              {
-                left: particle.left,
-                top: particle.top,
-                width: particle.size,
-                height: particle.size,
-                animationDuration: `${particle.duration}s`,
-                animationDelay: `${particle.delay}s`,
-                "--particle-drift-x": `${particle.driftX}px`,
-                "--particle-opacity": particle.opacity,
-              } as React.CSSProperties
-            }
-          />
-        ))}
-      </div>
-
-      {/* Premium dark overlay — heavier toward the bottom, where the
-          headline/CTA sit, so the photograph still reads at the top and
-          edges. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-charcoal/30 to-charcoal/60" />
-
+      {/* Photograph — the entire storytelling element. object-position keeps
+          both the temple silhouette (right third) and the horizon glow
+          (center) in frame across aspect ratios, so a tall mobile viewport
+          never crops away the cliff or the sun the way a plain "center"
+          object-position would. */}
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative px-6"
+        initial={prefersReducedMotion ? false : { scale: 1.02 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 12, ease: "easeOut" }}
+        className="absolute inset-0"
       >
-        <h1 className="max-w-xl text-balance font-serif text-4xl font-medium text-paper sm:text-5xl">
-          {t("headline")}
-        </h1>
-
-        <p className="mx-auto mt-5 max-w-md text-balance text-paper/80">{t("subheadline")}</p>
-
-        <div className="mt-8">
-          <WhatsAppButton
-            message={t("whatsappMessage")}
-            placement="inline"
-            variant="glass"
-            label={t("ctaLabel")}
-            className="border-paper/30 bg-paper/10 text-paper hover:border-paper/45 hover:bg-paper/20"
-          />
-        </div>
+        <Image
+          src={HERO_IMAGE}
+          alt={tMetadata("ogImageAlt")}
+          fill
+          priority
+          sizes="100vw"
+          className="photo-grade object-cover object-[66%_42%]"
+        />
       </motion.div>
 
-      <p className="absolute bottom-8 text-xs uppercase tracking-widest text-paper/60">
-        {t("scrollHint")}
-      </p>
+      {/* One restrained scrim, anchored to the bottom third only, so the sky
+          and cliff keep their real color — not the full-frame colored wash
+          the previous version used. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
+      />
+
+      {/* Content block — left-aligned, bottom-anchored, pinned to the same
+          1440px content width as the rest of the site. The top ~55% of the
+          viewport stays entirely clear of UI. */}
+      <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-20 sm:px-10 md:pb-28 lg:px-16">
+        <div>
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className="font-mono text-[0.65rem] uppercase tracking-[0.32em] text-[#F7F4EF]/70"
+          >
+            Nivara Bali
+          </motion.p>
+
+          {/* Proportions per the 2026-08-03 refinement pass (product ask:
+              "the headline currently feels oversized... reduce its visual
+              dominance ~20%, the photograph should become the primary focus
+              again") — same font family/weight as before, only size/line-
+              height/tracking/max-width tuned down. clamp() replaces the old
+              breakpoint ladder (text-5xl -> sm/lg/xl) since it already scales
+              continuously across viewport widths on its own. */}
+          <motion.h1
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="mt-5 max-w-[720px] text-balance font-serif font-normal leading-[0.95] tracking-[-0.03em] text-[#F7F4EF] text-[clamp(56px,5vw,88px)]"
+          >
+            {t.rich("headline", { em: (chunks) => <em className="italic">{chunks}</em> })}
+          </motion.h1>
+
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+            className="mt-[28px] max-w-[540px] text-balance font-sans text-[18px] leading-[1.8] text-[#F7F4EF]/80"
+          >
+            {t("subheadline")}
+          </motion.p>
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
+            className="mt-[48px]"
+          >
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick({ location: pathname, placement: "inline" })}
+              className="group inline-flex h-[52px] items-center justify-center border border-[#F7F4EF]/50 bg-transparent px-9 text-xs uppercase tracking-[0.24em] text-[#F7F4EF] transition-colors duration-700 ease-out hover:border-[#F7F4EF] hover:bg-[#2C2623] hover:text-[#F7F4EF]"
+            >
+              {t("ctaLabel")}
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Scroll indicator — one thin animated vertical line, no arrow, no
+          mouse icon. The old text label survives as sr-only for accessibility. */}
+      <span className="sr-only">{t("scrollHint")}</span>
+      {!prefersReducedMotion ? (
+        <div
+          aria-hidden="true"
+          className="absolute bottom-8 left-1/2 hidden h-12 w-px -translate-x-1/2 overflow-hidden bg-[#F7F4EF]/20 sm:block"
+        >
+          <motion.div
+            className="h-4 w-px bg-[#F7F4EF]"
+            animate={{ y: ["-16px", "48px"] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </div>
+      ) : null}
     </section>
   );
 }

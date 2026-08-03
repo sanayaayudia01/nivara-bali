@@ -7,59 +7,55 @@ import { useLenis } from "@/components/providers/SmoothScrollProvider";
 import { gsap } from "@/lib/gsap";
 
 const SESSION_KEY = "nivara-opening-seen";
+const FILTER_ID = "nivara-ink-bloom";
 
-const LETTERS = ["N", "I", "V", "A", "R", "A"];
-
-const LINE_WIDTH = 200; // px — the opening beat's line width (product ask, literal)
-const LINE_THICKNESS = 2; // px, the line/segments' resting "thin" height
-const SEGMENT_WIDTH = 3; // px, each segment's constant width (never scales horizontally)
-const BEAM_HEIGHT_RATIO = 0.66; // segment's grown height, relative to the wordmark's font-size
-
-// Everything runs on the sine family — the gentlest curves GSAP ships,
-// deliberately chosen over power2/power3 so nothing in the sequence
-// accelerates or decelerates sharply enough to read as "engineered."
+// Everything runs on the sine family — the gentlest curves GSAP ships —
+// so nothing in the sequence accelerates or decelerates sharply enough to
+// read as "engineered."
 const EASE_SOFT_OUT = "sine.out";
 const EASE_SOFT_INOUT = "sine.inOut";
-const EASE_RESOLVE = "sine.in";
 
-const HOLD_EMPTY_MS = 700;
-const LINE_APPEAR = 0.6;
-const LINE_HOLD = 1.7;
-const ASSEMBLE_DUR = 1.7;
-const ASSEMBLE_STAGGER = 0.13;
-const SWAP_DUR = 0.3;
-const WORD_HOLD = 2.0;
-const DISSOLVE_DUR = 1.1;
+const HOLD_EMPTY_MS = 400;
+const DOT_APPEAR = 0.35;
+const BLOOM_DUR = 1.4;
+const TEXT_EMERGE_DUR = 0.6;
+const RESOLVE_DUR = 2.8;
+const WORD_HOLD = 1.9;
+const DISSOLVE_DUR = 1.2;
 
-type Rect = { left: number; top: number; width: number; height: number };
-
-function readRect(el: Element): Rect {
-  const r = el.getBoundingClientRect();
-  return { left: r.left, top: r.top, width: r.width, height: r.height };
-}
+// feDisplacementMap scale (px) and feTurbulence baseFrequency the wordmark
+// starts at — high enough that the letters read as an unreadable, wet ink
+// mass, with a low enough frequency that the distortion reads as large
+// organic blobs rather than fine static-like grain — and settles to (0 /
+// a subtler frequency) as it dries into crisp type. Driven by a plain
+// tweened object rather than GSAP's attr plugin, since baseFrequency is a
+// two-number string, not a single interpolatable value.
+const DISTORT_START = { scale: 115, freq: 0.010 };
+const DISTORT_END = { scale: 0, freq: 0.006 };
+// The wordmark itself is also slightly less opaque while wet, settling to
+// fully solid as it dries — ink gaining density, not just losing blur.
+const WET_OPACITY = 0.78;
+const DRY_OPACITY = 1;
 
 /**
- * The signature opening moment for the homepage — a standalone cinematic
- * intro, deliberately NOT wired to the header/navbar (product ask: the
- * navbar "appears separately," the opening never morphs into it). Uses the
- * site's own background/paper and text/charcoal — no distinct intro
- * palette — so nothing changes when the overlay dissolves away. Plays once
- * per browser session; skipped entirely under prefers-reduced-motion, same
- * convention as `Reveal` (components/motion/Reveal.tsx).
- *
- * One GSAP timeline, four unhurried beats: a single hairline appears and
- * holds; it splits into six segments that drift to each letter's measured
- * position, narrow into a thin beam and grow to full height, then swap
- * (crossfade, never a draw/type/morph) for the real glyph the instant they
- * arrive; the completed "NIVARA" holds; then the whole overlay dissolves
- * as one unit — background and wordmark fading together — to reveal the
- * homepage (header included) underneath, already in its resting state.
+ * The signature opening moment for the homepage — an ink bloom, not a
+ * construction sequence. The ground is the site's one brand terracotta
+ * (`.opening-bg`, the same gradient every section below uses) from the very
+ * first frame, so there's no separate "intro palette" handing off to a
+ * differently-colored site. A drop of cream ink lands, blooms into a soft
+ * stain, and the wordmark emerges inside that stain already wet — letters
+ * distorted into an organic, liquid mass via an SVG turbulence/displacement
+ * filter — then dries into crisp typography as the stain recedes. Plays
+ * once per browser session; skipped entirely under prefers-reduced-motion,
+ * same convention as `Reveal`.
  */
 export function NivaraOpening() {
   const overlayRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
-  const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const segmentRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const turbulenceRef = useRef<SVGFETurbulenceElement>(null);
+  const displacementRef = useRef<SVGFEDisplacementMapElement>(null);
 
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const startTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -69,10 +65,21 @@ export function NivaraOpening() {
   const prefersReducedMotion = useReducedMotion();
   const lenis = useLenis();
 
-  useEffect(() => {
+  // Deciding whether to skip runs in a *layout* effect, not a plain effect,
+  // and — critically — the component below never returns null while this
+  // is still unresolved. Previously it returned null until this ran, which
+  // meant the server-rendered (and pre-hydration) HTML had no overlay in it
+  // at all: on any real network delay before JS loaded, visitors saw the
+  // homepage itself first and the ink-bloom only arrived after ("website
+  // udah keliatan, baru opening" — reported bug). Now the overlay is part
+  // of the very first paint unconditionally, and this effect only ever
+  // decides how it resolves from there — instantly for a skip, animated
+  // for a first view — never whether it exists.
+  useLayoutEffect(() => {
     const alreadySeen = sessionStorage.getItem(SESSION_KEY);
     if (alreadySeen || prefersReducedMotion) {
       setSkip(true);
+      setDone(true);
       return;
     }
     sessionStorage.setItem(SESSION_KEY, "1");
@@ -110,153 +117,156 @@ export function NivaraOpening() {
 
   useLayoutEffect(() => {
     if (skip !== false) return;
-    let cancelled = false;
+    if (!wordRef.current || !dotRef.current || !haloRef.current || !overlayRef.current) return;
 
-    async function run() {
-      await document.fonts?.ready;
-      if (cancelled) return;
-      if (!wordRef.current || !overlayRef.current) return;
+    const distortion = { ...DISTORT_START };
+    displacementRef.current?.setAttribute("scale", String(distortion.scale));
+    turbulenceRef.current?.setAttribute(
+      "baseFrequency",
+      `${distortion.freq} ${distortion.freq * 2.2}`
+    );
 
-      // --- Measure ------------------------------------------------------
-      // Word box, at its natural (untransformed) centered position.
-      const wordRect = readRect(wordRef.current);
-      const letterRects = letterRefs.current.map((el) => (el ? readRect(el) : null));
+    gsap.set(dotRef.current, { opacity: 0, scale: 0 });
+    gsap.set(haloRef.current, { opacity: 0, scale: 0.15 });
+    gsap.set(wordRef.current, { opacity: 0 });
 
-      const localWordCenterX = wordRect.width / 2;
-      const localWordCenterY = wordRect.height / 2;
-      const fontSize = parseFloat(getComputedStyle(wordRef.current).fontSize || "64");
-      const beamHeight = fontSize * BEAM_HEIGHT_RATIO;
-      const thinScaleY = LINE_THICKNESS / beamHeight;
+    const tl = gsap.timeline({ paused: true, onComplete: finish });
+    tlRef.current = tl;
 
-      // --- Position each segment at its FINAL resting spot (under its
-      // letter's center, sized as a thin 3px-wide beam), then gsap.set an
-      // initial transform that both displaces AND reshapes it back into a
-      // flat ~33px slice of the 200px line — so at rest the six segments
-      // sit edge to edge and read as one continuous bar, not six dots.
-      // The tween always animates back to the identity transform (x:0,
-      // scaleX:1, scaleY:1) — only the starting offset/scale varies per
-      // segment.
-      const sliceWidth = LINE_WIDTH / LETTERS.length;
-      LETTERS.forEach((_, i) => {
-        const seg = segmentRefs.current[i];
-        const letterRect = letterRects[i];
-        if (!seg || !letterRect) return;
+    // 1. A single drop of ink lands — a small dot appearing, alone, before
+    // anything else happens.
+    tl.to(dotRef.current, { opacity: 1, scale: 1, duration: DOT_APPEAR, ease: EASE_SOFT_OUT });
 
-        const letterCenterX = letterRect.left - wordRect.left + letterRect.width / 2;
-        seg.style.left = `${letterCenterX - SEGMENT_WIDTH / 2}px`;
-        seg.style.top = `${localWordCenterY - beamHeight / 2}px`;
-        seg.style.width = `${SEGMENT_WIDTH}px`;
-        seg.style.height = `${beamHeight}px`;
+    // 2. It blooms into a soft stain — the dot dissolving into the halo as
+    // it spreads across the paper.
+    const bloomStart = tl.duration() - DOT_APPEAR * 0.4;
+    tl.to(
+      dotRef.current,
+      { opacity: 0, scale: 2.5, duration: BLOOM_DUR * 0.5, ease: EASE_SOFT_INOUT },
+      bloomStart
+    );
+    tl.to(
+      haloRef.current,
+      { opacity: 0.28, scale: 1, duration: BLOOM_DUR, ease: EASE_SOFT_OUT },
+      bloomStart
+    );
 
-        const sliceCenterX = localWordCenterX - LINE_WIDTH / 2 + (i + 0.5) * sliceWidth;
-        gsap.set(seg, {
-          x: sliceCenterX - letterCenterX,
-          scaleX: sliceWidth / SEGMENT_WIDTH,
-          scaleY: thinScaleY,
-          opacity: 0,
-        });
-      });
+    // 3. The wordmark emerges inside the stain while it's still wet — full
+    // distortion, an organic ink mass rather than legible type, and not
+    // yet fully saturated.
+    const emergeStart = tl.duration() - BLOOM_DUR * 0.35;
+    tl.to(
+      wordRef.current,
+      { opacity: WET_OPACITY, duration: TEXT_EMERGE_DUR, ease: EASE_SOFT_OUT },
+      emergeStart
+    );
 
-      gsap.set(letterRefs.current, { opacity: 0 });
-      gsap.set(wordRef.current, {
-        x: window.innerWidth / 2 - wordRect.left - wordRect.width / 2,
-        y: window.innerHeight / 2 - wordRect.top - wordRect.height / 2,
-      });
-
-      // --- Build the timeline ---------------------------------------------
-      const tl = gsap.timeline({ paused: true, onComplete: finish });
-      tlRef.current = tl;
-
-      // 1. The line appears — a gentle emergence into visibility, never a
-      // horizontal fill (that would read as a loading bar) — and holds,
-      // giving the moment room to breathe before anything else happens.
-      tl.to(segmentRefs.current, { opacity: 1, duration: LINE_APPEAR, ease: EASE_SOFT_OUT }).to(
-        {},
-        { duration: LINE_HOLD }
-      );
-
-      // 2. Assembly — each segment drifts to its letter's position, narrows
-      // into a thin beam and grows to full height; the instant it arrives,
-      // it swaps (crossfade, not a draw/type/morph) for the real glyph
-      // underneath. Long, soft, staggered — each letter should feel like
-      // it arrives in its own unhurried moment, not on a fixed beat.
-      const assembleStart = tl.duration();
-      LETTERS.forEach((_, i) => {
-        const seg = segmentRefs.current[i];
-        const letter = letterRefs.current[i];
-        if (!seg || !letter) return;
-        const segStart = assembleStart + i * ASSEMBLE_STAGGER;
-        tl.to(
-          seg,
-          { x: 0, scaleX: 1, scaleY: 1, duration: ASSEMBLE_DUR, ease: EASE_SOFT_INOUT },
-          segStart
-        );
-        const swapAt = segStart + ASSEMBLE_DUR - SWAP_DUR * 0.6;
-        tl.to(seg, { opacity: 0, duration: SWAP_DUR, ease: EASE_RESOLVE }, swapAt);
-        tl.to(letter, { opacity: 1, duration: SWAP_DUR, ease: EASE_SOFT_OUT }, swapAt);
-      });
-
-      // 3. Hold the completed wordmark — the signature moment, left alone
-      // on screen long enough to actually register.
-      tl.to({}, { duration: WORD_HOLD });
-
-      // 4. The whole overlay dissolves as one unit (background and
-      // wordmark fade together, since the wordmark is a child of the
-      // overlay) to reveal the homepage — header included — already
-      // sitting in its resting state underneath. Deliberately NOT a FLIP
-      // into the header logo: the opening is a standalone moment, not a
-      // construction of the navbar.
-      tl.to(overlayRef.current, {
-        opacity: 0,
-        duration: DISSOLVE_DUR,
+    // 4. It dries into crisp typography — the displacement filter resolves
+    // to zero, the ink gains full density, and the stain recedes, all
+    // settling together.
+    const resolveStart = tl.duration();
+    tl.to(
+      distortion,
+      {
+        scale: DISTORT_END.scale,
+        freq: DISTORT_END.freq,
+        duration: RESOLVE_DUR,
         ease: EASE_SOFT_INOUT,
-      });
+        onUpdate: () => {
+          displacementRef.current?.setAttribute("scale", String(distortion.scale));
+          turbulenceRef.current?.setAttribute(
+            "baseFrequency",
+            `${distortion.freq} ${distortion.freq * 2.2}`
+          );
+        },
+      },
+      resolveStart
+    );
+    tl.to(
+      wordRef.current,
+      { opacity: DRY_OPACITY, duration: RESOLVE_DUR, ease: EASE_SOFT_INOUT },
+      resolveStart
+    );
+    tl.to(
+      haloRef.current,
+      { opacity: 0, scale: 1.35, duration: RESOLVE_DUR, ease: EASE_SOFT_INOUT },
+      resolveStart
+    );
 
-      startTimerRef.current = setTimeout(() => tl.play(), HOLD_EMPTY_MS);
-    }
+    // 5. Hold the completed wordmark — the signature moment, left alone on
+    // screen long enough to actually register.
+    tl.to({}, { duration: WORD_HOLD });
 
-    run();
+    // 6. The whole overlay dissolves as one unit to reveal the homepage —
+    // header included — already sitting in its resting state underneath.
+    tl.to(overlayRef.current, { opacity: 0, duration: DISSOLVE_DUR, ease: EASE_SOFT_INOUT });
+
+    startTimerRef.current = setTimeout(() => tl.play(), HOLD_EMPTY_MS);
 
     return () => {
-      cancelled = true;
       if (startTimerRef.current) clearTimeout(startTimerRef.current);
       tlRef.current?.kill();
     };
   }, [skip]);
 
-  if (skip !== false || done) return null;
+  // Gate on `done` only — see the layout effect above for why. While `skip`
+  // is still unresolved (or resolved to `false`, still playing), the
+  // overlay stays mounted and covering the page.
+  if (done) return null;
 
   return (
     <div
       ref={overlayRef}
       aria-hidden="true"
       onClick={finish}
-      className="fixed inset-0 z-[999] overflow-hidden bg-paper"
+      className="opening-bg fixed inset-0 z-[999] flex h-dvh w-full items-center justify-center overflow-hidden"
     >
+      {/* The turbulence/displacement filter that gives the wordmark its
+          wet, organic ink edge — referenced via CSS filter: url(#id) on
+          the plain HTML wordmark below, not applied to SVG content. */}
+      <svg aria-hidden="true" className="absolute h-0 w-0">
+        <filter id={FILTER_ID} x="-75%" y="-75%" width="250%" height="250%">
+          <feTurbulence
+            ref={turbulenceRef}
+            type="fractalNoise"
+            baseFrequency={`${DISTORT_START.freq} ${DISTORT_START.freq * 2.2}`}
+            numOctaves={3}
+            seed={7}
+            result="noise"
+          />
+          <feDisplacementMap
+            ref={displacementRef}
+            in="SourceGraphic"
+            in2="noise"
+            scale={DISTORT_START.scale}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </svg>
+
+      {/* A radial-gradient glow, not a solid circle + `blur()` — some mobile
+          browsers clip a blurred element's soft edge to its own box instead
+          of letting it fade past it, which showed up as a visible hard-
+          edged square on phones ("kotak di tengah layar"). A gradient
+          fades to transparent by construction, so there's no blur-filter
+          compositing to go wrong. */}
+      <div
+        ref={haloRef}
+        className="pointer-events-none absolute h-[70vmax] w-[70vmax] rounded-full opacity-0"
+        style={{
+          background:
+            "radial-gradient(circle, hsl(var(--bone) / 0.9) 0%, hsl(var(--bone) / 0) 70%)",
+        }}
+      />
+      <div ref={dotRef} className="pointer-events-none absolute h-2.5 w-2.5 rounded-full bg-bone opacity-0" />
+
       <div
         ref={wordRef}
-        className="fixed left-0 top-0 inline-flex items-baseline gap-[0.14em] whitespace-nowrap font-serif text-[clamp(2.75rem,9vw,6rem)] leading-none text-charcoal"
+        style={{ filter: `url(#${FILTER_ID})` }}
+        className="font-serif text-[clamp(2.5rem,8vw,5rem)] font-medium leading-none text-bone opacity-0"
       >
-        {LETTERS.map((letter, i) => (
-          <span
-            key={i}
-            ref={(el) => {
-              letterRefs.current[i] = el;
-            }}
-            className="relative inline-block opacity-0"
-          >
-            {letter}
-          </span>
-        ))}
-        {LETTERS.map((_, i) => (
-          <div
-            key={i}
-            ref={(el) => {
-              segmentRefs.current[i] = el;
-            }}
-            className="absolute bg-charcoal opacity-0"
-          />
-        ))}
+        NIVARA
       </div>
     </div>
   );

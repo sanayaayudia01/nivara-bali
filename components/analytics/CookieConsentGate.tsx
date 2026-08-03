@@ -48,15 +48,15 @@ export function CookieConsentGate() {
         <div
           role="region"
           aria-label={t("label")}
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-border/60 bg-paper/95 px-6 py-4 backdrop-blur"
+          className="brand-bg-translucent fixed inset-x-0 bottom-0 z-50 border-t border-bone/15 px-6 py-4 backdrop-blur"
         >
           <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-            <p className="text-sm text-charcoal/70">{t("message")}</p>
+            <p className="text-sm text-bone/70">{t("message")}</p>
             <div className="flex shrink-0 items-center gap-4">
               <button
                 type="button"
                 onClick={() => decide("denied")}
-                className="text-xs uppercase tracking-wide text-charcoal/60 transition-colors hover:text-charcoal"
+                className="text-xs uppercase tracking-wide text-bone/60 transition-colors hover:text-bone"
               >
                 {t("decline")}
               </button>

@@ -89,50 +89,56 @@ export default async function ActivityDetailPage({
     <main>
       <SetPageWhatsAppContext message={t(`${base}.whatsappMessage`)} />
 
-      <section className="mx-auto max-w-2xl px-6 pt-24 pb-10 text-center sm:pt-28">
-        <Reveal>
-          <Link
-            href={backHref}
-            className="text-xs uppercase tracking-widest text-forest hover:underline"
-          >
-            ← {backLabel}
-          </Link>
-          <h1 className="mt-5 text-balance font-serif text-4xl text-charcoal sm:text-6xl">
-            {t(`${base}.title`)}
-          </h1>
-          <p className="mt-6 text-charcoal/70">{t(`${base}.description`)}</p>
-        </Reveal>
+      <section className="mood-sand">
+        <div className="mx-auto max-w-2xl px-6 pt-24 pb-10 text-center sm:pt-28">
+          <Reveal>
+            <Link
+              href={backHref}
+              className="text-xs uppercase tracking-widest text-bone/80 hover:underline"
+            >
+              ← {backLabel}
+            </Link>
+            <h1 className="mt-5 text-balance font-serif text-4xl text-bone sm:text-6xl">
+              {t(`${base}.title`)}
+            </h1>
+            <p className="mt-6 text-bone/70">{t(`${base}.description`)}</p>
+          </Reveal>
+        </div>
       </section>
 
       {highlights.length > 0 ? (
-        <section className="mx-auto max-w-xl px-6 pb-10">
-          <ul className="space-y-3">
-            {highlights.map((highlight, index) => (
-              <Reveal
-                key={highlight}
-                as="li"
-                delay={Math.min(index * 0.08, 0.4)}
-                className="flex gap-3 text-charcoal/80"
-              >
-                <span aria-hidden="true" className="text-forest">
-                  —
-                </span>
-                {highlight}
-              </Reveal>
-            ))}
-          </ul>
+        <section className="mood-sage">
+          <div className="mx-auto max-w-xl px-6 py-10">
+            <ul className="space-y-3">
+              {highlights.map((highlight, index) => (
+                <Reveal
+                  key={highlight}
+                  as="li"
+                  delay={Math.min(index * 0.08, 0.4)}
+                  className="flex gap-3 text-bone/80"
+                >
+                  <span aria-hidden="true" className="text-bone/60">
+                    —
+                  </span>
+                  {highlight}
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-xl px-6 pb-24 text-center">
-        <Reveal>
-          {!isJourney ? (
-            <p className="text-sm text-charcoal/50">{t(`${base}.practicalNote`)}</p>
-          ) : null}
-          <div className="mt-6">
-            <WhatsAppButton message={t(`${base}.whatsappMessage`)} placement="inline" />
-          </div>
-        </Reveal>
+      <section className="mood-earth">
+        <div className="mx-auto max-w-xl px-6 py-24 text-center">
+          <Reveal>
+            {!isJourney ? (
+              <p className="text-sm text-bone/70">{t(`${base}.practicalNote`)}</p>
+            ) : null}
+            <div className="mt-6">
+              <WhatsAppButton message={t(`${base}.whatsappMessage`)} placement="inline" />
+            </div>
+          </Reveal>
+        </div>
       </section>
     </main>
   );

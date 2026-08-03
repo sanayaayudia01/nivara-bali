@@ -30,16 +30,38 @@ const config: Config = {
         },
         // Named brand aliases so `bg-sand`, `text-charcoal`, `text-gold` read
         // clearly in components instead of the generic shadcn token names.
+        // cream/parchment/ink are the 2026-08-03 palette-pass names for the
+        // same paper/ivory/charcoal roles — added as aliases so new code can
+        // use the names from the design brief directly instead of the older
+        // desert-palette names, without a mass rename of existing classes.
         paper: "hsl(var(--paper))",
+        cream: "hsl(var(--paper))",
         ivory: "hsl(var(--ivory))",
+        parchment: "hsl(var(--ivory))",
         sand: "hsl(var(--sand))",
         charcoal: "hsl(var(--charcoal))",
+        ink: "hsl(var(--charcoal))",
         gold: "hsl(var(--gold))",
+        "gold-soft": "hsl(var(--gold-soft))",
         forest: "hsl(var(--forest))",
+        // Raw palette swatches — for the cinematic journey / glass-panel
+        // surfaces that need a specific palette color this five-role
+        // semantic system doesn't otherwise name (see globals.css).
+        "cafe-noir": "hsl(var(--cafe-noir))",
+        "kombu-green": "hsl(var(--kombu-green))",
+        "moss-green": "hsl(var(--moss-green))",
+        tan: "hsl(var(--tan))",
+        bone: "hsl(var(--bone))",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        // Every eyebrow/label/nav-link in the codebase already uses
+        // `font-mono` for the uppercase small-caps treatment — bound here to
+        // the Jost label variable (globals.css supplies a system-mono
+        // fallback for ru/zh-hans, which don't load Jost) rather than
+        // renaming that utility across ~15 files.
+        mono: ["var(--font-label)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       // Tuned line-height/letter-spacing per step so the existing
       // text-{size} utilities read as a considered, luxury-hospitality
@@ -68,6 +90,11 @@ const config: Config = {
       letterSpacing: {
         wide: "0.06em",
         wider: "0.12em",
+        // Overrides Tailwind's built-in 0.1em `tracking-widest` — every
+        // usage sitewide is an uppercase eyebrow/label/nav-link (verified
+        // 2026-08-03), so widening it here re-tunes every label at once to
+        // the brief's 0.28–0.35em range instead of touching each file.
+        widest: "0.32em",
       },
     },
   },

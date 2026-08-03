@@ -46,12 +46,12 @@ export function CharterMiniCard({
           whileHover={{ y: -4 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           style={{ rotateX, rotateY }}
-          className="group block cursor-pointer border border-border/70 bg-paper p-8 shadow-[0_2px_10px_-4px_rgba(31,58,52,0.12)] transition-shadow duration-300 hover:border-gold/60 hover:shadow-[0_18px_36px_-14px_rgba(31,58,52,0.3)]"
+          className="group block cursor-pointer border border-bone/20 bg-black/10 p-8 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.25)] backdrop-blur-sm transition-shadow duration-300 hover:border-gold/60 hover:shadow-[0_18px_36px_-14px_rgba(0,0,0,0.4)]"
         >
-          <h3 className="font-serif text-lg text-charcoal">{title}</h3>
-          <p className="mt-2 text-sm text-charcoal/70">{description}</p>
+          <h3 className="font-serif text-lg text-bone">{title}</h3>
+          <p className="mt-2 text-sm text-bone/70">{description}</p>
           <ArrowRight
-            className="mt-4 h-4 w-4 text-charcoal/50 transition-all duration-300 ease-out group-hover:translate-x-[3px] group-hover:text-gold"
+            className="mt-4 h-4 w-4 text-bone/50 transition-all duration-300 ease-out group-hover:translate-x-[3px] group-hover:text-gold"
             strokeWidth={1.5}
             aria-hidden="true"
           />
