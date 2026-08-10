@@ -4,6 +4,8 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
+import { MagneticCta } from "@/components/motion/MagneticCta";
+import { MaskReveal } from "@/components/motion/MaskReveal";
 import { usePathname } from "@/i18n/navigation";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -77,14 +79,14 @@ export function HeroExperience() {
           viewport stays entirely clear of UI. */}
       <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-20 sm:px-10 md:pb-28 lg:px-16">
         <div>
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
+          <MaskReveal
+            as="p"
+            trigger="mount"
+            duration={0.8}
             className="font-mono text-[0.65rem] uppercase tracking-[0.32em] text-[#F7F4EF]/70"
           >
             Nivara Bali
-          </motion.p>
+          </MaskReveal>
 
           {/* Proportions per the 2026-08-03 refinement pass (product ask:
               "the headline currently feels oversized... reduce its visual
@@ -92,59 +94,53 @@ export function HeroExperience() {
               again") — same font family/weight as before, only size/line-
               height/tracking/max-width tuned down. clamp() replaces the old
               breakpoint ladder (text-5xl -> sm/lg/xl) since it already scales
-              continuously across viewport widths on its own. */}
-          <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+              continuously across viewport widths on its own.
+
+              Motion: the headline arrives as a mask-reveal (sliding up from
+              behind the clip) rather than fading — a callback to the
+              opening's ink-bloom wordmark, so the first readable line on the
+              page "arrives" the same way NIVARA just did. */}
+          <MaskReveal
+            as="h1"
+            trigger="mount"
+            duration={1.3}
+            delay={0.15}
             className="mt-5 max-w-[720px] text-balance font-serif font-normal leading-[0.95] tracking-[-0.03em] text-[#F7F4EF] text-[clamp(56px,5vw,88px)]"
           >
             {t.rich("headline", { em: (chunks) => <em className="italic">{chunks}</em> })}
-          </motion.h1>
+          </MaskReveal>
 
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+          <MaskReveal
+            as="p"
+            trigger="mount"
+            duration={1.1}
+            delay={0.4}
             className="mt-[28px] max-w-[540px] text-balance font-sans text-[18px] leading-[1.8] text-[#F7F4EF]/80"
           >
             {t("subheadline")}
-          </motion.p>
+          </MaskReveal>
 
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
-            className="mt-[48px]"
-          >
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick({ location: pathname, placement: "inline" })}
-              className="group inline-flex h-[52px] items-center justify-center border border-[#F7F4EF]/50 bg-transparent px-9 text-xs uppercase tracking-[0.24em] text-[#F7F4EF] transition-colors duration-700 ease-out hover:border-[#F7F4EF] hover:bg-[#2C2623] hover:text-[#F7F4EF]"
-            >
-              {t("ctaLabel")}
-            </a>
-          </motion.div>
+          {/* CTA: the site's other motion language — a drawn-in box rather
+              than a mask-revealed line, since this is the first actionable
+              element a visitor meets (see MagneticCta). It also leans very
+              slightly toward the cursor on hover. */}
+          <div className="mt-[48px]">
+            <MagneticCta trigger="mount" delay={0.65} duration={0.9}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick({ location: pathname, placement: "inline" })}
+                className="group inline-flex h-[52px] items-center justify-center border border-[#F7F4EF]/50 bg-transparent px-9 text-xs uppercase tracking-[0.24em] text-[#F7F4EF] transition-colors duration-700 ease-out hover:border-[#F7F4EF] hover:bg-[#2C2623] hover:text-[#F7F4EF]"
+              >
+                {t("ctaLabel")}
+              </a>
+            </MagneticCta>
+          </div>
         </div>
       </div>
 
-      {/* Scroll indicator — one thin animated vertical line, no arrow, no
-          mouse icon. The old text label survives as sr-only for accessibility. */}
       <span className="sr-only">{t("scrollHint")}</span>
-      {!prefersReducedMotion ? (
-        <div
-          aria-hidden="true"
-          className="absolute bottom-8 left-1/2 hidden h-12 w-px -translate-x-1/2 overflow-hidden bg-[#F7F4EF]/20 sm:block"
-        >
-          <motion.div
-            className="h-4 w-px bg-[#F7F4EF]"
-            animate={{ y: ["-16px", "48px"] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
-      ) : null}
     </section>
   );
 }

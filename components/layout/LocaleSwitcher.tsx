@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -18,7 +18,6 @@ const localeNames: Record<AppLocale, string> = {
 };
 
 export function LocaleSwitcher() {
-  const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const t = useTranslations("common");
@@ -33,14 +32,23 @@ export function LocaleSwitcher() {
   return (
     <label className="text-xs uppercase tracking-wide text-bone/60">
       <span className="sr-only">{t("languageLabel")}</span>
+      {/* value is intentionally not bound to the active locale — the
+          closed control always reads "Language" (a static label, not the
+          current selection) via this hidden placeholder option, per
+          product ask. Picking a real option still navigates immediately;
+          the component then remounts on the new locale's page with this
+          same placeholder selected again. */}
       <select
-        value={locale}
+        value=""
         disabled={isPending}
         onChange={(event) => handleChange(event.target.value as AppLocale)}
         className="cursor-pointer border-none bg-transparent text-xs uppercase tracking-wide text-bone/70 focus-visible:outline-none"
       >
+        <option value="" disabled hidden>
+          {t("languageLabel")}
+        </option>
         {routing.locales.map((value) => (
-          <option key={value} value={value}>
+          <option key={value} value={value} className="brand-bg text-bone">
             {localeNames[value]}
           </option>
         ))}
