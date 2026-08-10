@@ -175,7 +175,7 @@ export default async function HomePage({
           }
         >
           <Image
-            src="/images/home/PrivateDriverHero.png"
+            src="/images/home/PrivateDriverHero.jpg"
             alt=""
             fill
             sizes="100vw"

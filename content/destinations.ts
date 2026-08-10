@@ -46,7 +46,7 @@ export const destinations: Destination[] = [
   {
     slug: "ubud",
     tourSlug: "ubud",
-    image: "/images/destinations/ubud/Ubud Hero.png",
+    image: "/images/destinations/ubud/Ubud Hero.jpg",
     hasWater: false,
   },
   {
@@ -54,13 +54,13 @@ export const destinations: Destination[] = [
     tourSlug: "uluwatu-jimbaran",
     // One shared photo for the combined Uluwatu & Jimbaran experience —
     // the same file the "jimbaran" entry below points to.
-    image: "/images/destinations/uluwatu-jimbaran/Uluwatu Jimbaran Hero.png",
+    image: "/images/destinations/uluwatu-jimbaran/Uluwatu Jimbaran Hero.jpg",
     hasWater: true,
   },
   {
     slug: "jimbaran",
     tourSlug: "uluwatu-jimbaran",
-    image: "/images/destinations/uluwatu-jimbaran/Uluwatu Jimbaran Hero.png",
+    image: "/images/destinations/uluwatu-jimbaran/Uluwatu Jimbaran Hero.jpg",
     hasWater: true,
   },
   {
